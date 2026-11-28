@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<script>(function(){var P={"97":{n:97,t:"R$ 97,00",ck:"https://checkout.payt.com.br/857eba48e972c62e14b899278fa2799c?payment=pix",off:"76,9% OFF",ec:"Você economiza R$ 323,00",sp:"R$ 67,00",sv:67,sck:"https://checkout.payt.com.br/47b9007fa40eae6b1f575a063d4ea798?payment=pix",sg:"R$ 30,00 de desconto",sd:"Quero meu desconto de R$ 30,00"},"67":{n:67,t:"R$ 67,00",ck:"https://checkout.payt.com.br/47b9007fa40eae6b1f575a063d4ea798?payment=pix",off:"84,0% OFF",ec:"Você economiza R$ 353,00",sp:"R$ 47,90",sv:47.9,sck:"https://checkout.payt.com.br/0f00a4e589b955635384d303def531e3?payment=pix",sg:"R$ 19,10 de desconto",sd:"Quero meu desconto de R$ 19,10"}},k=null;try{k=new URLSearchParams(location.search).get("p");if(!P[k])k=localStorage.getItem("pv_p");if(!P[k])k=Math.random()<.5?"97":"67";localStorage.setItem("pv_p",k)}catch(e){}if(!P[k])k="97";window.PVX=P[k];window.PVK=k})()</script>
+<script>window.__qs=location.search;(function(){var P={"97":{n:97,t:"R$ 97,00",ck:"https://checkout.payt.com.br/857eba48e972c62e14b899278fa2799c?payment=pix",off:"76,9% OFF",ec:"Você economiza R$ 323,00",sp:"R$ 67,00",sv:67,sck:"https://checkout.payt.com.br/47b9007fa40eae6b1f575a063d4ea798?payment=pix",sg:"R$ 30,00 de desconto",sd:"Quero meu desconto de R$ 30,00"},"67":{n:67,t:"R$ 67,00",ck:"https://checkout.payt.com.br/47b9007fa40eae6b1f575a063d4ea798?payment=pix",off:"84,0% OFF",ec:"Você economiza R$ 353,00",sp:"R$ 47,90",sv:47.9,sck:"https://checkout.payt.com.br/0f00a4e589b955635384d303def531e3?payment=pix",sg:"R$ 19,10 de desconto",sd:"Quero meu desconto de R$ 19,10"}},k=null;try{k=new URLSearchParams(location.search).get("p");if(!P[k])k=localStorage.getItem("pv_p");if(!P[k])k=Math.random()<.5?"97":"67";localStorage.setItem("pv_p",k)}catch(e){}if(!P[k])k="97";window.PVX=P[k];window.PVK=k})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>Guia Elétrica Lucrativa | Aprenda elétrica residencial do zero</title>
@@ -692,5 +692,10 @@ var saiu=false;document.addEventListener("visibilitychange",function(){if(docume
 </script>
 
 <script>(function(){var X=window.PVX;if(!X||PVK==="97")return;document.querySelectorAll("[data-pv]").forEach(function(e){var f=e.getAttribute("data-pv");if(f==="ck"){e.href=X.ck;e.setAttribute("data-valor",String(X.n))}else if(f==="sck"){e.href=X.sck;e.setAttribute("data-valor",String(X.sv));e.textContent=X.sd}else if(X[f])e.textContent=X[f]})})()</script>
+<script>(function(){var q=window.__qs||"";if(q.length<2)return;var o=new URLSearchParams(q);
+function fix(a){try{var u=new URL(a.href);o.forEach(function(v,k){if(!u.searchParams.has(k))u.searchParams.set(k,v)});a.href=u.toString()}catch(e){}}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="checkout.payt.com.br"]');if(a)fix(a)},true);
+function limpa(){try{history.replaceState(history.state,"",location.pathname+location.hash)}catch(e){}}
+if(document.readyState==="complete")setTimeout(limpa,2500);else addEventListener("load",function(){setTimeout(limpa,2500)})})();</script>
 </body>
 </html>
