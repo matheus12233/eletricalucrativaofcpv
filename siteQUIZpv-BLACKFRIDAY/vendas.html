@@ -561,8 +561,9 @@ else{var o=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isInt
 (function(){
 try{
 var u=new URLSearchParams(location.search);
-var s=u.get("utm_campaign")||u.get("utm_source")||sessionStorage.getItem("qz_src")||"direto";
-var q=sessionStorage.getItem("qz_done")==="1";
+var L=function(k){try{return localStorage.getItem(k)}catch(x){return null}};
+var s=u.get("utm_campaign")||u.get("utm_source")||sessionStorage.getItem("qz_src")||L("qz_src")||"direto";
+var q=sessionStorage.getItem("qz_done")==="1"||u.has("vtid")||(Date.now()-(+L("qz_done_at")||0)<864e5);
 var seen={};try{seen=JSON.parse(sessionStorage.getItem("qz_t")||"{}")}catch(e){}
 function t(e){
   if(seen[e])return;seen[e]=1;
