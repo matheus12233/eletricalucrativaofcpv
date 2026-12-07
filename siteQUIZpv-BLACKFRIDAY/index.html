@@ -251,7 +251,7 @@ var SEC={intro:$("s-intro"),quiz:$("s-quiz")};
 var stage=$("stage"),bar=$("bar"),fill=$("fill"),pct=$("pct"),back=$("back");
 function show(n){for(var k in SEC)SEC[k].hidden=(k!==n);window.scrollTo(0,0)}
 var QI=[];for(var z=0;z<S.length;z++)if(S[z].k==="q"||S[z].k==="multi")QI.push(z);
-function progress(){var p=Math.round(100*i/(N-1));fill.style.width=Math.max(p,3)+"%";pct.textContent=p+"%";bar.setAttribute("aria-valuenow",p);
+function progress(){var p=S[i].k==="load"?100:Math.round(100*i/(N-1));fill.style.width=Math.max(p,3)+"%";pct.textContent=p+"%";bar.setAttribute("aria-valuenow",p);
  var m=$("mot"),pos=QI.indexOf(i),tot=QI.length,t="";
  if(pos>-1){var left=tot-pos;t="Pergunta "+(pos+1)+" de "+tot;if(left===1)t+=" · <b>Última! Sua oferta especial vai ser liberada 🔓</b>";else if(left<=3)t+=" · <b>Falta pouco para desbloquear sua oferta! ⚡</b>";else if(pos+1===Math.ceil(tot/2))t+=" · <b>Você já está na metade! 🔥</b>"}
  m.innerHTML=t;
@@ -265,7 +265,7 @@ function render(){
   clearTimeout(tmr);
   var s=S[i],h=null;
   progress();
-  back.hidden=(i===0||s.k==="load"||s.k==="res");
+  back.hidden=(i===0||s.k==="load"||s.k==="res");var tp=document.querySelector("#s-quiz .top");if(tp)tp.style.display=s.k==="res"?"none":"";$("mot").style.display=s.k==="res"?"none":"";
   stage.className="";stage.innerHTML="";
   for(var j=i+1;j<=i+2&&j<N;j++){if(S[j].img){var pn=new Image();pn.src=S[j].img}}
   if(s.k==="q"||s.k==="multi"){
