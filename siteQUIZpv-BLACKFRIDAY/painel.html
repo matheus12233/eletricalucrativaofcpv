@@ -75,7 +75,7 @@ tr:last-child td{border-bottom:0}
 <div class="cards" id="cards"></div>
 <div id="dica"></div>
 <h2>Teste das capas do quiz (meio a meio)</h2>
-<p style="margin:-4px 0 10px;font-size:.86rem;color:#64748b">Capa A = “Eletricista: uma profissão que pode te levar a faturar mais de R$ 10 mil por mês!” (2 eletricistas). Capa B = “Descubra como alcançar uma renda superior a R$ 10 mil por mês trabalhando como eletricista!” (eletricista no quadro). Contagem da B começa em 09/12. A 🏆 aparece com 30+ visitas em cada. Usa o período e o filtro de dispositivo escolhidos acima.</p>
+<p style="margin:-4px 0 10px;font-size:.86rem;color:#64748b">Capa A = “Eletricista: uma profissão que pode te levar a faturar mais de R$ 10 mil por mês!” (2 eletricistas). Capa B = “Descubra como alcançar uma renda superior a R$ 10 mil por mês trabalhando como eletricista!” (eletricista no quadro). Painel zerado: conta só de 12/12 em diante. A 🏆 aparece com 30+ visitas em cada. Usa o período e o filtro de dispositivo escolhidos acima.</p>
 <div class="box"><table id="ab"></table></div>
 <h2>Funil, etapa por etapa</h2>
 <div class="box"><table id="funil"></table></div>
@@ -103,7 +103,7 @@ var TELAS=[
 {t:"Vai seguir na ordem",o:["Vai seguir exatamente","Vai dar o máximo"]},
 {t:"Montando o plano (carregando)"}
 ];
-var FIM="fin";
+var FIM="fin";var INICIO="2026-12-12";
 var Q=[];TELAS.forEach(function(x,k){if(x.o)Q.push({n:k+1,t:(k+1)+". "+x.t,o:x.o})});
 var ETAPAS=[["view","Abriram o quiz"],["start","Clicaram em \"Responder teste\""]];
 TELAS.forEach(function(x,k){ETAPAS.push(["s_"+(k+1),"Passaram da tela "+(k+1)+" ("+x.t+")"])});
@@ -132,7 +132,7 @@ function carregar(){
     if(!x.j.ok){$("login").hidden=true;$("app").hidden=false;$("erro2").textContent=x.j.erro||"Erro ao carregar.";return}
     $("erro").textContent="";$("erro2").textContent="";
     $("login").hidden=true;$("app").hidden=false;
-    desenhar(x.j);abteste(s);
+    x.j.days=(x.j.days||[]).filter(function(r){return r.day>=INICIO});desenhar(x.j);abteste(s);
     $("hora").textContent="Atualizado às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
     clearInterval(timer);timer=setInterval(carregar,60000);
   }).catch(function(){$("login").hidden=!!pass();$("erro2").textContent="Sem conexão. Tentando de novo em instantes."});
@@ -142,7 +142,7 @@ function abteste(s){
   var vs=["d","e"],nm={d:"A · faturar 10 mil",e:"B · renda superior a 10 mil"};
   Promise.all(vs.map(function(v){return fetch("/api/stats?days="+$("dias").value+"&dev="+$("dev").value+"&var="+v,{headers:{"x-painel-senha":s},cache:"no-store"}).then(function(r){return r.json()}).catch(function(){return{}})})).then(function(rs){
     var h="<tr><th>Versão</th><th>Abriram</th><th>Começaram</th><th>Terminaram</th><th>Foram p/ vendas</th><th>Clicaram comprar</th></tr>",best=-1,bi=-1,L=[];
-    rs.forEach(function(j,k){var T={};(j.days||[]).forEach(function(r){for(var q in r.c)T[q]=(T[q]||0)+r.c[q]});var v=T.view||0,st=T.start||0,f=T[FIM]||0,sv=T.sales_view||0,bc=T.buy_click||0;L.push([v,st,f,sv,bc]);var tx=v>0?bc/v:0;if(vs.length>1&&v>=30&&tx>best){best=tx;bi=k}});
+    rs.forEach(function(j,k){var T={};(j.days||[]).filter(function(r){return r.day>=INICIO}).forEach(function(r){for(var q in r.c)T[q]=(T[q]||0)+r.c[q]});var v=T.view||0,st=T.start||0,f=T[FIM]||0,sv=T.sales_view||0,bc=T.buy_click||0;L.push([v,st,f,sv,bc]);var tx=v>0?bc/v:0;if(vs.length>1&&v>=30&&tx>best){best=tx;bi=k}});
     L.forEach(function(x,k){h+="<tr"+(k===bi?" style=\"background:#ecfdf5\"":"")+"><td><b>"+nm[vs[k]]+"</b>"+(k===bi?" 🏆":"")+"</td><td>"+n(x[0])+"</td><td>"+n(x[1])+" ("+pc(x[1],x[0])+")</td><td>"+n(x[2])+" ("+pc(x[2],x[0])+")</td><td>"+n(x[3])+" ("+pc(x[3],x[0])+")</td><td>"+n(x[4])+" ("+pc(x[4],x[0])+")</td></tr>"});
     $("ab").innerHTML=h;
   });
