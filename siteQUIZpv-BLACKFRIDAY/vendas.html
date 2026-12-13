@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<script>window.__qs=location.search;(function(){var P={"97":{n:97,t:"R$ 97,00",ck:"https://checkout.payt.com.br/857eba48e972c62e14b899278fa2799c?payment=pix",off:"76,9% OFF",ec:"Você economiza R$ 323,00",sp:"R$ 67,00",sv:67,sck:"https://checkout.payt.com.br/47b9007fa40eae6b1f575a063d4ea798?payment=pix",sg:"R$ 30,00 de desconto",sd:"Quero meu desconto de R$ 30,00"},"67":{n:67,t:"R$ 67,00",ck:"https://checkout.payt.com.br/47b9007fa40eae6b1f575a063d4ea798?payment=pix",off:"84,0% OFF",ec:"Você economiza R$ 353,00",sp:"R$ 47,90",sv:47.9,sck:"https://checkout.payt.com.br/0f00a4e589b955635384d303def531e3?payment=pix",sg:"R$ 19,10 de desconto",sd:"Quero meu desconto de R$ 19,10"}},k=null;try{k=new URLSearchParams(location.search).get("p");if(!P[k])k=localStorage.getItem("pv_p");if(!P[k])k=Math.random()<.5?"97":"67";localStorage.setItem("pv_p",k)}catch(e){}if(!P[k])k="97";window.PVX=P[k];window.PVK=k})()</script>
+<script>window.__qs=location.search;(function(){var P={"97":{n:97,t:"R$ 97,00",ck:"https://checkout.payt.com.br/857eba48e972c62e14b899278fa2799c?payment=pix",off:"76,9% OFF",ec:"Você economiza R$ 323,00",sp:"R$ 67,00",sv:67,sck:"https://checkout.payt.com.br/f81871047912613035657866de272a10?payment=pix",sg:"R$ 30,00 de desconto",sd:"Quero meu desconto de R$ 30,00"},"67":{n:67,t:"R$ 67,00",ck:"https://checkout.payt.com.br/f81871047912613035657866de272a10?payment=pix",off:"84,0% OFF",ec:"Você economiza R$ 353,00",sp:"R$ 47,90",sv:47.9,sck:"https://checkout.payt.com.br/4a9e999443ac95282968722bc0231045?payment=pix",sg:"R$ 19,10 de desconto",sd:"Quero meu desconto de R$ 19,10"}},k=null;try{k=new URLSearchParams(location.search).get("p");if(!P[k])k=localStorage.getItem("pv_p");if(!P[k])k=Math.random()<.5?"97":"67";localStorage.setItem("pv_p",k)}catch(e){}if(!P[k])k="97";window.PVX=P[k];window.PVK=k})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>Guia Elétrica Lucrativa | Aprenda elétrica residencial do zero</title>
@@ -505,7 +505,7 @@ summary::after{color:#b86e00}
 <div class="oferta" id="of-card">
 <span class="fita">OFERTA ESPECIAL POR TEMPO LIMITADO</span>
 <p class="tm-h" id="tm-h">⏳ OFERTA ESPECIAL SOMENTE HOJE: GARANTA AGORA!</p>
-<div class="tm" id="of-timer" role="timer" aria-live="off"><div><b id="tm-m">15</b><small>min</small></div><span>:</span><div><b id="tm-s">00</b><small>seg</small></div></div>
+<div class="tm" id="of-timer" role="timer" aria-live="off"><div><b id="tm-m">10</b><small>min</small></div><span>:</span><div><b id="tm-s">00</b><small>seg</small></div></div>
 <p class="tm-f" id="tm-f">Esta condição especial permanece válida somente até o encerramento do temporizador.</p>
 <div class="ref"><span>De</span> <s id="of-ref">R$ 420,00</s></div>
 <div class="pbf" id="of-lbl">por apenas</div>
@@ -642,7 +642,7 @@ document.addEventListener("click",function(e){
 /* ===== CONFIG DA OFERTA ===== */
 var PRECO_SOBE_AO_EXPIRAR=false; /* true SOMENTE se o preço no checkout da Payt realmente subir para R$ 420,00 */
 var LINK_APOS_EXPIRAR="";        /* link do checkout com o preço de R$ 420,00 (se o preço realmente subir) */
-var DUR=15*60*1000, KEY="el_oferta_fim_v1";
+var DUR=10*60*1000, KEY="el_oferta_fim_v1";
 var mem=0;
 function el(i){return document.getElementById(i)}
 function lerFim(){var v=0;try{v=parseInt(localStorage.getItem(KEY),10)}catch(e){v=mem}return v>0?v:0}
@@ -688,7 +688,7 @@ tick();if(!done){iv=setInterval(tick,1000);document.addEventListener("visibility
 <p class="sx-p">Não quero que o dinheiro seja um problema para você acabar com as frustrações na elétrica!</p>
 <p class="sx-de">De <s data-pv="t">R$ 97,00</s> por apenas</p>
 <p class="sx-pr" data-pv="sp">R$ 67,00</p>
-<a class="sx-b" id="sx-b" href="https://checkout.payt.com.br/47b9007fa40eae6b1f575a063d4ea798?payment=pix" data-valor="67" data-pv="sck">Quero meu desconto de R$ 30,00</a>
+<a class="sx-b" id="sx-b" href="https://checkout.payt.com.br/f81871047912613035657866de272a10?payment=pix" data-valor="67" data-pv="sck">Quero meu desconto de R$ 30,00</a>
 <button type="button" class="sx-n" id="sx-n">Não, obrigado</button>
 </div>
 </div>
