@@ -64,6 +64,7 @@ tr:last-child td{border-bottom:0}
 <option value="30">Últimos 30 dias</option>
 <option value="90">Últimos 90 dias</option>
 </select>
+<select id="fb" aria-label="Tráfego"><option value="1" selected>📣 Só anúncios do Facebook/Instagram</option><option value="">🌐 Todos os visitantes</option></select>
 <select id="src" aria-label="Origem"><option value="all">Todas as origens</option></select>
 <select id="dev" aria-label="Dispositivo"><option value="all">Todos os dispositivos</option><option value="m">📱 Só celular</option><option value="c">💻 Só computador</option></select>
 <span class="sp"></span>
@@ -72,10 +73,11 @@ tr:last-child td{border-bottom:0}
 <button class="mini" id="sair">Sair</button>
 </div>
 <div class="erro" id="erro2"></div>
+<p id="fbnota" style="margin:2px 0 10px;font-size:.84rem;color:#64748b">📣 “Só anúncios do Facebook/Instagram” conta quem chegou por um anúncio ou link do Facebook/Instagram (e volta em até 7 dias). Essa contagem começou em 19/12.</p>
 <div class="cards" id="cards"></div>
 <div id="dica"></div>
 <h2>Teste das capas do quiz (meio a meio)</h2>
-<p style="margin:-4px 0 10px;font-size:.86rem;color:#64748b">Capa A = “Descubra como alcançar uma renda superior a R$ 10 mil por mês trabalhando como eletricista!”. Capa B = “Da primeira tomada ao quadro elétrico: aprenda a profissão de eletricista e faça dela uma fonte de renda valorizada!”. O teste das capas conta de 17/12 em diante; o resto do painel, de 12/12. A 🏆 aparece com 30+ visitas em cada. Usa o período e o filtro de dispositivo escolhidos acima.</p>
+<p style="margin:-4px 0 10px;font-size:.86rem;color:#64748b">Capa A = “Descubra como alcançar uma renda superior a R$ 10 mil por mês trabalhando como eletricista!”. Capa B = “Da primeira tomada ao quadro elétrico: aprenda a profissão de eletricista e faça dela uma fonte de renda valorizada!”. O painel todo conta de 19/12 em diante. A 🏆 aparece com 30+ visitas em cada. Usa o período e o filtro de dispositivo escolhidos acima.</p>
 <div class="box"><table id="ab"></table></div>
 <h2>Funil, etapa por etapa</h2>
 <div class="box"><table id="funil"></table></div>
@@ -103,7 +105,7 @@ var TELAS=[
 {t:"Vai seguir na ordem",o:["Vai seguir exatamente","Vai dar o máximo"]},
 {t:"Montando o plano (carregando)"}
 ];
-var FIM="fin";var INICIO="2026-12-12";var ABINICIO="2026-12-17";
+var FIM="fin";var INICIO="2026-12-19";var ABINICIO="2026-12-19";
 var Q=[];TELAS.forEach(function(x,k){if(x.o)Q.push({n:k+1,t:(k+1)+". "+x.t,o:x.o})});
 var ETAPAS=[["view","Abriram o quiz"],["start","Clicaram em \"Responder teste\""]];
 TELAS.forEach(function(x,k){ETAPAS.push(["s_"+(k+1),"Passaram da tela "+(k+1)+" ("+x.t+")"])});
@@ -125,7 +127,7 @@ function sair(){try{sessionStorage.removeItem("painel_senha")}catch(e){}clearInt
 function carregar(){
   var s=pass();
   if(!s){$("login").hidden=false;$("app").hidden=true;return}
-  var url="/api/stats?days="+$("dias").value+"&src="+encodeURIComponent($("src").value)+"&dev="+$("dev").value;
+  var url="/api/stats?days="+$("dias").value+"&src="+encodeURIComponent($("src").value)+"&dev="+$("dev").value+"&fb="+$("fb").value;$("src").disabled=$("fb").value==="1";
   fetch(url,{headers:{"x-painel-senha":s},cache:"no-store"}).then(function(r){return r.json().then(function(j){return{st:r.status,j:j}})})
   .then(function(x){
     if(x.st===401){sair();$("erro").textContent="Senha incorreta.";$("login").hidden=false;return}
@@ -140,7 +142,7 @@ function carregar(){
 
 function abteste(s){
   var vs=["e","g"],nm={e:"A · renda superior a 10 mil",g:"B · da tomada ao quadro"};
-  Promise.all(vs.map(function(v){return fetch("/api/stats?days="+$("dias").value+"&dev="+$("dev").value+"&var="+v,{headers:{"x-painel-senha":s},cache:"no-store"}).then(function(r){return r.json()}).catch(function(){return{}})})).then(function(rs){
+  Promise.all(vs.map(function(v){return fetch("/api/stats?days="+$("dias").value+"&dev="+$("dev").value+"&fb="+$("fb").value+"&var="+v,{headers:{"x-painel-senha":s},cache:"no-store"}).then(function(r){return r.json()}).catch(function(){return{}})})).then(function(rs){
     var h="<tr><th>Versão</th><th>Abriram</th><th>Começaram</th><th>Terminaram</th><th>Foram p/ vendas</th><th>Clicaram comprar</th></tr>",best=-1,bi=-1,L=[];
     rs.forEach(function(j,k){var T={};(j.days||[]).filter(function(r){return r.day>=ABINICIO}).forEach(function(r){for(var q in r.c)T[q]=(T[q]||0)+r.c[q]});var v=T.view||0,st=T.start||0,f=T[FIM]||0,sv=T.sales_view||0,bc=T.buy_click||0;L.push([v,st,f,sv,bc]);var tx=v>0?bc/v:0;if(vs.length>1&&v>=30&&tx>best){best=tx;bi=k}});
     L.forEach(function(x,k){h+="<tr"+(k===bi?" style=\"background:#ecfdf5\"":"")+"><td><b>"+nm[vs[k]]+"</b>"+(k===bi?" 🏆":"")+"</td><td>"+n(x[0])+"</td><td>"+n(x[1])+" ("+pc(x[1],x[0])+")</td><td>"+n(x[2])+" ("+pc(x[2],x[0])+")</td><td>"+n(x[3])+" ("+pc(x[3],x[0])+")</td><td>"+n(x[4])+" ("+pc(x[4],x[0])+")</td></tr>"});
@@ -214,6 +216,8 @@ $("sair").addEventListener("click",sair);
 $("dias").addEventListener("change",carregar);
 $("src").addEventListener("change",carregar);
 $("dev").addEventListener("change",carregar);
+try{var _fb=localStorage.getItem("painel_fb");if(_fb!==null)$("fb").value=_fb}catch(e){}
+$("fb").addEventListener("change",function(){try{localStorage.setItem("painel_fb",$("fb").value)}catch(e){}carregar()});
 if(pass())carregar();else $("login").hidden=false;
 </script>
 </body>
