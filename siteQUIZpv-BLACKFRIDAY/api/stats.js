@@ -23,7 +23,10 @@ module.exports = async (req, res) => {
     const dv = q.dev === 'm' || q.dev === 'c' ? q.dev : 'all';
     const base = (d) => (src === 'all' ? `q:${d}` : `q:${d}:s:${src}`);
     const vr = q.var === 'a' || q.var === 'b' || q.var === 'c' || q.var === 'd' || q.var === 'e' || q.var === 'f' || q.var === 'g' ? q.var : null;
-    const keyFor = (d) => (vr ? `q:${d}:v:${vr}` + (dv === 'all' ? '' : `:dv:${dv}`) : dv === 'all' ? (src === 'all' ? `q:${d}:all` : base(d)) : `${base(d)}:dv:${dv}`);
+    const fb = q.fb === '1';
+    const keyFor = (d) => fb
+      ? (vr ? `q:${d}:fb:v:${vr}` + (dv === 'all' ? '' : `:dv:${dv}`) : dv === 'all' ? `q:${d}:fb:all` : `q:${d}:fb:dv:${dv}`)
+      : (vr ? `q:${d}:v:${vr}` + (dv === 'all' ? '' : `:dv:${dv}`) : dv === 'all' ? (src === 'all' ? `q:${d}:all` : base(d)) : `${base(d)}:dv:${dv}`);
 
     const list = [];
     for (let k = 0; k < days; k++) list.push(dayKey(new Date(Date.now() - k * 86400000)));

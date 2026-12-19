@@ -43,6 +43,15 @@ module.exports = async (req, res) => {
         cmds.push(['HINCRBY', kVd, e, 1], ['EXPIRE', kVd, TTL]);
       }
     }
+    if (body.f === 1 || body.f === '1') {
+      const F = `q:${day}:fb`;
+      cmds.push(['HINCRBY', `${F}:all`, e, 1], ['EXPIRE', `${F}:all`, TTL]);
+      if (dv) cmds.push(['HINCRBY', `${F}:dv:${dv}`, e, 1], ['EXPIRE', `${F}:dv:${dv}`, TTL]);
+      if (vr) {
+        cmds.push(['HINCRBY', `${F}:v:${vr}`, e, 1], ['EXPIRE', `${F}:v:${vr}`, TTL]);
+        if (dv) cmds.push(['HINCRBY', `${F}:v:${vr}:dv:${dv}`, e, 1], ['EXPIRE', `${F}:v:${vr}:dv:${dv}`, TTL]);
+      }
+    }
     await pipeline(cmds);
     return res.status(204).end();
   } catch (err) {
