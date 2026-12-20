@@ -78,7 +78,7 @@ tr:last-child td{border-bottom:0}
 <div class="cards" id="cards"></div>
 <div id="dica"></div>
 <h2>Teste das capas do quiz (meio a meio)</h2>
-<p style="margin:-4px 0 10px;font-size:.86rem;color:#64748b">Capa A = “Descubra como alcançar uma renda superior a R$ 10 mil por mês trabalhando como eletricista!”. Capa B = “Da primeira tomada ao quadro elétrico: aprenda a profissão de eletricista e faça dela uma fonte de renda valorizada!”. O painel todo conta de 19/12 em diante. A 🏆 aparece com 30+ visitas em cada. Usa o período e o filtro de dispositivo escolhidos acima.</p>
+<p style="margin:-4px 0 10px;font-size:.86rem;color:#64748b">Capa B = “Da primeira tomada ao quadro elétrico…” com o botão “Descobrir por onde começar!”. Capa C = a mesma headline, sem borda, com a pergunta “Qual é o seu caso?” e dois botões. O teste B × C conta de 20/12 em diante; o resto do painel, de 19/12. A 🏆 aparece com 30+ visitas em cada. Usa o período e o filtro de dispositivo escolhidos acima.</p>
 <div class="box"><table id="ab"></table></div>
 <h2>Funil, etapa por etapa</h2>
 <div class="box"><table id="funil"></table></div>
@@ -107,7 +107,7 @@ var TELAS=[
 {t:"Montando o plano (carregando)"}
 ];
 function Y(){return document.getElementById("dias").value==="y"}function ONTEM(){return new Date(Date.now()-3*36e5-864e5).toISOString().slice(0,10)}function okD(d,ini){return d>=ini&&(!Y()||d===ONTEM())}function DD(){return Y()?"2":document.getElementById("dias").value}
-var FIM="fin";var INICIO="2026-12-19";var ABINICIO="2026-12-19";
+var FIM="fin";var INICIO="2026-12-19";var ABINICIO="2026-12-20";
 var Q=[];TELAS.forEach(function(x,k){if(x.o)Q.push({n:k+1,t:(k+1)+". "+x.t,o:x.o})});
 var ETAPAS=[["view","Abriram o quiz"],["start","Clicaram em \"Responder teste\""]];
 TELAS.forEach(function(x,k){ETAPAS.push(["s_"+(k+1),"Passaram da tela "+(k+1)+" ("+x.t+")"])});
@@ -143,7 +143,7 @@ function carregar(){
 }
 
 function abteste(s){
-  var vs=["e","g"],nm={e:"A · renda superior a 10 mil",g:"B · da tomada ao quadro"};
+  var vs=["g","h"],nm={e:"A · renda superior a 10 mil",g:"B · da tomada ao quadro",h:"C · qual é o seu caso"};
   Promise.all(vs.map(function(v){return fetch("/api/stats?days="+DD()+"&dev="+$("dev").value+"&fb="+$("fb").value+"&var="+v,{headers:{"x-painel-senha":s},cache:"no-store"}).then(function(r){return r.json()}).catch(function(){return{}})})).then(function(rs){
     var h="<tr><th>Versão</th><th>Abriram</th><th>Começaram</th><th>Terminaram</th><th>Foram p/ vendas</th><th>Clicaram comprar</th></tr>",best=-1,bi=-1,L=[];
     rs.forEach(function(j,k){var T={};(j.days||[]).filter(function(r){return okD(r.day,ABINICIO)}).forEach(function(r){for(var q in r.c)T[q]=(T[q]||0)+r.c[q]});var v=T.view||0,st=T.start||0,f=T[FIM]||0,sv=T.sales_view||0,bc=T.buy_click||0;L.push([v,st,f,sv,bc]);var tx=v>0?bc/v:0;if(vs.length>1&&v>=30&&tx>best){best=tx;bi=k}});
