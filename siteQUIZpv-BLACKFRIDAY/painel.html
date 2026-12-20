@@ -60,6 +60,7 @@ tr:last-child td{border-bottom:0}
 <div class="barra">
 <select id="dias" aria-label="Período">
 <option value="1">Hoje</option>
+<option value="y">Ontem</option>
 <option value="7" selected>Últimos 7 dias</option>
 <option value="30">Últimos 30 dias</option>
 <option value="90">Últimos 90 dias</option>
@@ -105,6 +106,7 @@ var TELAS=[
 {t:"Vai seguir na ordem",o:["Vai seguir exatamente","Vai dar o máximo"]},
 {t:"Montando o plano (carregando)"}
 ];
+function Y(){return document.getElementById("dias").value==="y"}function ONTEM(){return new Date(Date.now()-3*36e5-864e5).toISOString().slice(0,10)}function okD(d,ini){return d>=ini&&(!Y()||d===ONTEM())}function DD(){return Y()?"2":document.getElementById("dias").value}
 var FIM="fin";var INICIO="2026-12-19";var ABINICIO="2026-12-19";
 var Q=[];TELAS.forEach(function(x,k){if(x.o)Q.push({n:k+1,t:(k+1)+". "+x.t,o:x.o})});
 var ETAPAS=[["view","Abriram o quiz"],["start","Clicaram em \"Responder teste\""]];
@@ -127,14 +129,14 @@ function sair(){try{sessionStorage.removeItem("painel_senha")}catch(e){}clearInt
 function carregar(){
   var s=pass();
   if(!s){$("login").hidden=false;$("app").hidden=true;return}
-  var url="/api/stats?days="+$("dias").value+"&src="+encodeURIComponent($("src").value)+"&dev="+$("dev").value+"&fb="+$("fb").value;$("src").disabled=$("fb").value==="1";
+  var url="/api/stats?days="+DD()+"&src="+encodeURIComponent($("src").value)+"&dev="+$("dev").value+"&fb="+$("fb").value;$("src").disabled=$("fb").value==="1";
   fetch(url,{headers:{"x-painel-senha":s},cache:"no-store"}).then(function(r){return r.json().then(function(j){return{st:r.status,j:j}})})
   .then(function(x){
     if(x.st===401){sair();$("erro").textContent="Senha incorreta.";$("login").hidden=false;return}
     if(!x.j.ok){$("login").hidden=true;$("app").hidden=false;$("erro2").textContent=x.j.erro||"Erro ao carregar.";return}
     $("erro").textContent="";$("erro2").textContent="";
     $("login").hidden=true;$("app").hidden=false;
-    x.j.days=(x.j.days||[]).filter(function(r){return r.day>=INICIO});desenhar(x.j);abteste(s);
+    x.j.days=(x.j.days||[]).filter(function(r){return okD(r.day,INICIO)});desenhar(x.j);abteste(s);
     $("hora").textContent="Atualizado às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
     clearInterval(timer);timer=setInterval(carregar,60000);
   }).catch(function(){$("login").hidden=!!pass();$("erro2").textContent="Sem conexão. Tentando de novo em instantes."});
@@ -142,9 +144,9 @@ function carregar(){
 
 function abteste(s){
   var vs=["e","g"],nm={e:"A · renda superior a 10 mil",g:"B · da tomada ao quadro"};
-  Promise.all(vs.map(function(v){return fetch("/api/stats?days="+$("dias").value+"&dev="+$("dev").value+"&fb="+$("fb").value+"&var="+v,{headers:{"x-painel-senha":s},cache:"no-store"}).then(function(r){return r.json()}).catch(function(){return{}})})).then(function(rs){
+  Promise.all(vs.map(function(v){return fetch("/api/stats?days="+DD()+"&dev="+$("dev").value+"&fb="+$("fb").value+"&var="+v,{headers:{"x-painel-senha":s},cache:"no-store"}).then(function(r){return r.json()}).catch(function(){return{}})})).then(function(rs){
     var h="<tr><th>Versão</th><th>Abriram</th><th>Começaram</th><th>Terminaram</th><th>Foram p/ vendas</th><th>Clicaram comprar</th></tr>",best=-1,bi=-1,L=[];
-    rs.forEach(function(j,k){var T={};(j.days||[]).filter(function(r){return r.day>=ABINICIO}).forEach(function(r){for(var q in r.c)T[q]=(T[q]||0)+r.c[q]});var v=T.view||0,st=T.start||0,f=T[FIM]||0,sv=T.sales_view||0,bc=T.buy_click||0;L.push([v,st,f,sv,bc]);var tx=v>0?bc/v:0;if(vs.length>1&&v>=30&&tx>best){best=tx;bi=k}});
+    rs.forEach(function(j,k){var T={};(j.days||[]).filter(function(r){return okD(r.day,ABINICIO)}).forEach(function(r){for(var q in r.c)T[q]=(T[q]||0)+r.c[q]});var v=T.view||0,st=T.start||0,f=T[FIM]||0,sv=T.sales_view||0,bc=T.buy_click||0;L.push([v,st,f,sv,bc]);var tx=v>0?bc/v:0;if(vs.length>1&&v>=30&&tx>best){best=tx;bi=k}});
     L.forEach(function(x,k){h+="<tr"+(k===bi?" style=\"background:#ecfdf5\"":"")+"><td><b>"+nm[vs[k]]+"</b>"+(k===bi?" 🏆":"")+"</td><td>"+n(x[0])+"</td><td>"+n(x[1])+" ("+pc(x[1],x[0])+")</td><td>"+n(x[2])+" ("+pc(x[2],x[0])+")</td><td>"+n(x[3])+" ("+pc(x[3],x[0])+")</td><td>"+n(x[4])+" ("+pc(x[4],x[0])+")</td></tr>"});
     $("ab").innerHTML=h;
   });
