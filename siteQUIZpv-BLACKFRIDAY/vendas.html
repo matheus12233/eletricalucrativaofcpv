@@ -608,7 +608,7 @@ var mem=0;
 function el(i){return document.getElementById(i)}
 function lerFim(){var v=0;try{v=parseInt(localStorage.getItem(KEY),10)}catch(e){v=mem}return v>0?v:0}
 function gravaFim(v){mem=v;try{localStorage.setItem(KEY,String(v))}catch(e){}}
-var fim=lerFim(),agora=Date.now();
+var fim=lerFim(),agora=Date.now(),voltou=fim>0&&fim<=agora;
 if(!fim||fim-agora>DUR){fim=agora+DUR;gravaFim(fim)}
 var card=el("of-card"),box=card&&card.closest(".of"),mm=el("tm-m"),ss=el("tm-s"),done=false,iv;
 function p2(n){return n<10?"0"+n:""+n}
@@ -626,7 +626,9 @@ function expirou(){
   el("tm-h").textContent="\u23F0 OFERTA ENCERRADA";el("tm-f").textContent="O prazo da condi\u00E7\u00E3o especial terminou.";
   if(LINK_APOS_EXPIRAR){el("of-btn").href=LINK_APOS_EXPIRAR}
  }else{
-  el("tm-f").textContent="O prazo do temporizador foi encerrado.";
+  var tw=el("of-timer");if(tw)tw.style.display="none";
+  el("tm-h").textContent=voltou?"\uD83C\uDF89 VOC\u00CA VOLTOU! SUA CONDI\u00C7\u00C3O ESPECIAL AINDA EST\u00C1 DISPON\u00CDVEL":"\u2705 SUA CONDI\u00C7\u00C3O ESPECIAL AINDA EST\u00C1 DISPON\u00CDVEL";
+  el("tm-f").textContent="Garanta agora o Guia + 10 b\u00F4nus por este valor.";
  }
 }
 function tick(){
