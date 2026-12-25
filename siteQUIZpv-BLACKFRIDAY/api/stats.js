@@ -22,7 +22,7 @@ module.exports = async (req, res) => {
     const src = q.src && q.src !== 'all' ? cleanSrc(q.src) : 'all';
     const dv = q.dev === 'm' || q.dev === 'c' ? q.dev : 'all';
     const base = (d) => (src === 'all' ? `q:${d}` : `q:${d}:s:${src}`);
-    const vr = q.var === 'a' || q.var === 'b' || q.var === 'c' || q.var === 'd' || q.var === 'e' || q.var === 'f' || q.var === 'g' || q.var === 'h' ? q.var : null;
+    const vr = q.var === 'a' || q.var === 'b' || q.var === 'c' || q.var === 'd' || q.var === 'e' || q.var === 'f' || q.var === 'g' || q.var === 'h' || q.var === 'i' || q.var === 'j' ? q.var : null;
     const fb = q.fb === '1';
     const keyFor = (d) => fb
       ? (vr ? `q:${d}:fb:v:${vr}` + (dv === 'all' ? '' : `:dv:${dv}`) : dv === 'all' ? `q:${d}:fb:all` : `q:${d}:fb:dv:${dv}`)
