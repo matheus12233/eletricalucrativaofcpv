@@ -78,7 +78,7 @@ tr:last-child td{border-bottom:0}
 <div class="cards" id="cards"></div>
 <div id="dica"></div>
 <h2>Teste das capas do quiz (meio a meio)</h2>
-<p style="margin:-4px 0 10px;font-size:.86rem;color:#64748b">Capa nova no ar desde 25/12 (selo de teste gratuito, 3 promessas, prova do ex-professor do SENAI e tela de diagnóstico). A = foto atual (eletricista de lado mexendo no quadro). B = foto nova (eletricista olhando e apontando para o quadro). Meta: mais de 30% terminando. A 🏆 aparece com 30+ visitas em cada. Usa o período e o filtro de dispositivo escolhidos acima.</p>
+<p style="margin:-4px 0 10px;font-size:.86rem;color:#64748b">A = capa antiga, a mesma que já rodava (os números dela incluem os dias anteriores). B = capa nova no ar desde 25/12, às 15h30 (selo de teste gratuito, 3 promessas, prova do ex-professor do SENAI, foto apontando para o quadro, botões piscando e tela de diagnóstico). Meta: mais de 30% terminando. A 🏆 aparece com 30+ visitas em cada. Usa o período e o filtro de dispositivo escolhidos acima.</p>
 <div class="box"><table id="ab"></table></div>
 <h2>Funil, etapa por etapa</h2>
 <div class="box"><table id="funil"></table></div>
@@ -143,7 +143,7 @@ function carregar(){
 }
 
 function abteste(s){
-  var vs=["i","j"],nm={i:"A · capa nova, foto atual",j:"B · capa nova, foto apontando"};
+  var vs=["h","j"],nm={h:"A · capa antiga (a que já rodava)",j:"B · capa nova (foto apontando)"};
   Promise.all(vs.map(function(v){return fetch("/api/stats?days="+DD()+"&dev="+$("dev").value+"&fb="+$("fb").value+"&var="+v,{headers:{"x-painel-senha":s},cache:"no-store"}).then(function(r){return r.json()}).catch(function(){return{}})})).then(function(rs){
     var h="<tr><th>Versão</th><th>Abriram</th><th>Começaram</th><th>Terminaram</th><th>Foram p/ vendas</th><th>Clicaram comprar</th></tr>",best=-1,bi=-1,L=[];
     rs.forEach(function(j,k){var T={};(j.days||[]).filter(function(r){return okD(r.day,ABINICIO)}).forEach(function(r){for(var q in r.c)T[q]=(T[q]||0)+r.c[q]});var v=T.view||0,st=T.start||0,f=T[FIM]||0,sv=T.sales_view||0,bc=T.buy_click||0;L.push([v,st,f,sv,bc]);var tx=v>0?bc/v:0;if(vs.length>1&&v>=30&&tx>best){best=tx;bi=k}});
