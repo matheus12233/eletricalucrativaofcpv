@@ -302,11 +302,11 @@ function snd(big){
   try{
     if(!AC){var A=window.AudioContext||window.webkitAudioContext;if(!A)return;AC=new A()}
     if(AC.state==="suspended")AC.resume();
-    var t=AC.currentTime,d=big?.2:.08,n=Math.floor(AC.sampleRate*d),b=AC.createBuffer(1,n,AC.sampleRate),x=b.getChannelData(0);
+    var t=AC.currentTime,d=big?.16:.07,n=Math.floor(AC.sampleRate*d),b=AC.createBuffer(1,n,AC.sampleRate),x=b.getChannelData(0);
     for(var k=0;k<n;k++){var e=1-k/n;x[k]=(Math.random()*2-1)*e*e*(Math.random()<.35?1:.25)}
-    var s=AC.createBufferSource();s.buffer=b;var f=AC.createBiquadFilter();f.type="bandpass";f.frequency.value=big?2400:3200;f.Q.value=1;
-    var g=AC.createGain();g.gain.setValueAtTime(big?.45:.3,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
-    s.connect(f);f.connect(g);g.connect(AC.destination);s.start(t);
+    var s=AC.createBufferSource();s.buffer=b;var f=AC.createBiquadFilter();f.type="bandpass";f.frequency.value=big?1700:2200;f.Q.value=1.2;var lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=3500;
+    var g=AC.createGain();g.gain.setValueAtTime(big?.24:.16,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    s.connect(f);f.connect(lp);lp.connect(g);g.connect(AC.destination);s.start(t);
   }catch(e){}
 }
 
