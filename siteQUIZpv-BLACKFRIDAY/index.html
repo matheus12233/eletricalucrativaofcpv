@@ -447,7 +447,7 @@ var PG=null;try{PG=JSON.parse(localStorage.getItem("qz_prog")||"null")}catch(e){
 if(PG&&!(PG.i>0&&PG.i<N&&Date.now()-PG.t<864e5&&Array.isArray(PG.a)))PG=null;
 if(PG){var cp=el("p","cont","Você parou na metade do teste. Toque no botão para continuar de onde parou.");var stk=document.querySelector("#s-intro .stk");stk.parentNode.insertBefore(cp,stk)}
 $("start").addEventListener("click",function(){
-  applyCaso();snd(1);track("start");vtPre();
+  applyCaso();snd(1);track("start");vtPre();setTimeout(function(){["q1","q2","q3","q5","expert-premio"].forEach(function(n,k){setTimeout(function(){var im=new Image();im.decoding="async";im.src="img/"+n+".webp"},k*150)})},300);
   if(PG){i=PG.i;ans=PG.a;PG=null}else{i=0;ans=[]}
   dir="f";show("quiz");render();
 });
