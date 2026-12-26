@@ -90,7 +90,7 @@ tr:last-child td{border-bottom:0}
 <div class="box"><table id="dia"></table></div>
 </div>
 <div id="aba-sx" hidden>
-<p style="margin:2px 0 12px;font-size:.86rem;color:#64748b">O aviso de saída é a janela com o preço especial que aparece quando a pessoa tenta sair da página de vendas. Esta aba separa quem clicou em comprar <b>no aviso</b> de quem clicou <b>no botão normal</b> da página. Usa o período e os filtros escolhidos acima. A contagem começou em 25/12 à noite. ⚠️ Aqui são <b>cliques</b> em comprar; as vendas pagas de cada preço você confirma na Payt (cada preço tem o seu checkout).</p>
+<p style="margin:2px 0 12px;font-size:.86rem;color:#64748b">O aviso de saída é a janela com o preço especial que aparece quando a pessoa tenta sair da página de vendas. Esta aba separa quem clicou em comprar <b>no aviso</b> de quem clicou <b>no botão normal</b> da página. Usa o período e os filtros escolhidos acima. A contagem começou em 25/12 à noite. Até 26/12 à tarde, quem clicava no botão normal e depois no aviso contava só no aviso; isso foi corrigido. ⚠️ Aqui são <b>cliques</b> em comprar; as vendas pagas de cada preço você confirma na Payt (cada preço tem o seu checkout).</p>
 <div class="cards" id="sx-cards"></div>
 <div id="sx-dica"></div>
 <h2>O que fez o aviso aparecer</h2>
@@ -237,13 +237,15 @@ $("fb").addEventListener("change",function(){try{localStorage.setItem("painel_fb
 if(pass())carregar();else $("login").hidden=false;
 
 function avisoSaida(d){
-  var T={};d.days.forEach(function(r){for(var k in r.c)T[k]=(T[k]||0)+r.c[k]});
-  var sv=(T.sales_view||0)+(T.sales_direto||0),pv=T.pop_view||0,bp=T.buy_pop||0,bt=(T.buy_click||0)+(T.buy_direto||0),bn=Math.max(0,bt-bp);
+  function NM(c){var t=(c.buy_click||0)+(c.buy_direto||0),b=c.buy_pop||0;return c.buy_norm!=null?c.buy_norm:Math.max(0,t-b)}
+  var T={},NN=0;d.days.forEach(function(r){for(var k in r.c)T[k]=(T[k]||0)+r.c[k];NN+=NM(r.c||{})});
+  var sv=(T.sales_view||0)+(T.sales_direto||0),pv=T.pop_view||0,bp=T.buy_pop||0,bt=(T.buy_click||0)+(T.buy_direto||0),bn=NN,pk=T.pop_pos_ck||0;
   $("sx-cards").innerHTML=
    card("Viram a página de vendas",n(sv),"pessoas")+
    card("Viram o aviso de saída",n(pv),pc(pv,sv)+" de quem viu a página")+
    card("Clicaram comprar no aviso",n(bp),pc(bp,pv)+" de quem viu o aviso")+
-   card("Clicaram comprar no botão normal",n(bn),pc(bn,sv)+" de quem viu a página");
+   card("Clicaram comprar no botão normal",n(bn),pc(bn,sv)+" de quem viu a página")+
+   card("Foram pro checkout normal e depois compraram no aviso",n(pk),pc(pk,bp)+" dos cliques no aviso");
   var dc="";
   if(pv<20)dc="⏳ Ainda tem pouca gente vendo o aviso. Espere chegar a umas 50 pessoas para tirar conclusões.";
   else if(bt>0)dc="💡 "+pc(bp,bt)+" de todos os cliques em comprar vieram do aviso de saída. Se esse número subir muito e os cliques no botão normal caírem em relação aos dias antes do aviso, ele pode estar puxando venda do preço cheio.";
@@ -254,11 +256,11 @@ function avisoSaida(d){
   h+="<tr><td><b>Total</b></td><td class=\"n\"><b>"+n(pv)+"</b></td><td class=\"n\">"+(pv?"100%":"–")+"</td><td class=\"n\"><b>"+n(bp)+"</b></td><td class=\"n\"><b>"+pc(bp,pv)+"</b></td></tr>";
   $("sx-mot").innerHTML=h;
   $("sx-cmp").innerHTML="<tr><th>De onde veio o clique</th><th class=\"n\">Cliques em comprar</th><th class=\"n\">% dos cliques</th><th class=\"n\">Por 100 visitas na página</th></tr>"+
-   "<tr><td>Botão normal (preço cheio)</td><td class=\"n\">"+n(bn)+"</td><td class=\"n\">"+pc(bn,bt)+"</td><td class=\"n\">"+(sv?(bn/sv*100).toFixed(1).replace(".",","):"–")+"</td></tr>"+
-   "<tr><td>Aviso de saída (preço especial)</td><td class=\"n\">"+n(bp)+"</td><td class=\"n\">"+pc(bp,bt)+"</td><td class=\"n\">"+(sv?(bp/sv*100).toFixed(1).replace(".",","):"–")+"</td></tr>"+
-   "<tr><td><b>Total</b></td><td class=\"n\"><b>"+n(bt)+"</b></td><td class=\"n\">"+(bt?"100%":"–")+"</td><td class=\"n\"><b>"+(sv?(bt/sv*100).toFixed(1).replace(".",","):"–")+"</b></td></tr>";
+   "<tr><td>Botão normal (preço cheio)</td><td class=\"n\">"+n(bn)+"</td><td class=\"n\">"+pc(bn,bn+bp)+"</td><td class=\"n\">"+(sv?(bn/sv*100).toFixed(1).replace(".",","):"–")+"</td></tr>"+
+   "<tr><td>Aviso de saída (preço especial)</td><td class=\"n\">"+n(bp)+"</td><td class=\"n\">"+pc(bp,bn+bp)+"</td><td class=\"n\">"+(sv?(bp/sv*100).toFixed(1).replace(".",","):"–")+"</td></tr>"+
+   "<tr><td><b>Total</b></td><td class=\"n\"><b>"+n(bn+bp)+"</b></td><td class=\"n\">"+(bn+bp?"100%":"–")+"</td><td class=\"n\"><b>"+(sv?((bn+bp)/sv*100).toFixed(1).replace(".",","):"–")+"</b></td></tr>";
   var r="<tr><th>Dia</th><th class=\"n\">Viram a página</th><th class=\"n\">Viram o aviso</th><th class=\"n\">Comprar no aviso</th><th class=\"n\">Comprar no botão normal</th><th class=\"n\">Comprar por 100 visitas</th></tr>";
-  d.days.slice().sort(function(a,b){return a.day<b.day?1:-1}).forEach(function(x){var c=x.c||{},s=(c.sales_view||0)+(c.sales_direto||0),p=c.pop_view||0,b=c.buy_pop||0,t=(c.buy_click||0)+(c.buy_direto||0);if(!s&&!t)return;var dd=x.day.split("-");r+="<tr><td>"+dd[2]+"/"+dd[1]+"</td><td class=\"n\">"+n(s)+"</td><td class=\"n\">"+n(p)+"</td><td class=\"n\">"+n(b)+"</td><td class=\"n\">"+n(Math.max(0,t-b))+"</td><td class=\"n\">"+(s?(t/s*100).toFixed(1).replace(".",","):"–")+"</td></tr>"});
+  d.days.slice().sort(function(a,b){return a.day<b.day?1:-1}).forEach(function(x){var c=x.c||{},s=(c.sales_view||0)+(c.sales_direto||0),p=c.pop_view||0,b=c.buy_pop||0,t=(c.buy_click||0)+(c.buy_direto||0);if(!s&&!t)return;var dd=x.day.split("-");r+="<tr><td>"+dd[2]+"/"+dd[1]+"</td><td class=\"n\">"+n(s)+"</td><td class=\"n\">"+n(p)+"</td><td class=\"n\">"+n(b)+"</td><td class=\"n\">"+n(NM(c))+"</td><td class=\"n\">"+(s?(t/s*100).toFixed(1).replace(".",","):"–")+"</td></tr>"});
   $("sx-dia").innerHTML=r;
 }
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".aba");if(!b)return;var k=b.getAttribute("data-aba");[].forEach.call(document.querySelectorAll(".aba"),function(x){x.classList.toggle("on",x===b)});$("aba-quiz").hidden=k!=="quiz";$("aba-sx").hidden=k!=="sx";try{sessionStorage.setItem("painel_aba",k)}catch(x){}});

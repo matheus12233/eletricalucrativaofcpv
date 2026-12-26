@@ -585,7 +585,7 @@ function t(e){
 t(q?"sales_view":"sales_direto");
 document.addEventListener("click",function(ev){
   var a=ev.target.closest&&ev.target.closest('a[href*="payt.com.br"]');
-  if(a){t(q?"buy_click":"buy_direto");if(a.id==="sx-b"){t("buy_pop");t("bp_"+(window.__sxW||"m"))}}
+  if(a){var nc=!!seen.buy_norm;t(q?"buy_click":"buy_direto");if(a.id==="sx-b"){t("buy_pop");t("bp_"+(window.__sxW||"m"));if(nc)t("pop_pos_ck")}else t("buy_norm")}
 },true);
 document.addEventListener("sx:open",function(ev){t("pop_view");t("pv_"+(ev.detail||"m"))});
 }catch(e){}
