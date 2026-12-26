@@ -44,7 +44,7 @@ tr:last-child td{border-bottom:0}
 .op{display:grid;grid-template-columns:minmax(120px,1.4fr) 3fr 58px;gap:10px;align-items:center;padding:3px 0;font-size:.88rem}
 .op .bar{height:12px}
 .vazio{color:#94a3b8;text-align:center;padding:20px}
-</style>
+.abas{display:flex;gap:8px;margin:4px 0 14px;flex-wrap:wrap}.aba{border:2px solid #cbd5e1;background:#fff;color:#334155;font-weight:700;font-size:.92rem;padding:9px 14px;border-radius:10px;cursor:pointer}.aba.on{background:#0f172a;border-color:#0f172a;color:#fff}</style>
 </head>
 <body>
 <header><h1>Painel do quiz</h1><p>Quantas pessoas passam em cada etapa</p></header>
@@ -74,6 +74,8 @@ tr:last-child td{border-bottom:0}
 <button class="mini" id="sair">Sair</button>
 </div>
 <div class="erro" id="erro2"></div>
+<div class="abas"><button type="button" class="aba on" data-aba="quiz">📊 Quiz e vendas</button><button type="button" class="aba" data-aba="sx">🚪 Aviso de saída</button></div>
+<div id="aba-quiz">
 <p id="fbnota" style="margin:2px 0 10px;font-size:.84rem;color:#64748b">📣 “Só anúncios do Facebook/Instagram” conta quem chegou por um anúncio ou link do Facebook/Instagram (e volta em até 7 dias). Essa contagem começou em 19/12.</p>
 <div class="cards" id="cards"></div>
 <div id="dica"></div>
@@ -86,6 +88,18 @@ tr:last-child td{border-bottom:0}
 <div id="resp"></div>
 <h2>Por dia</h2>
 <div class="box"><table id="dia"></table></div>
+</div>
+<div id="aba-sx" hidden>
+<p style="margin:2px 0 12px;font-size:.86rem;color:#64748b">O aviso de saída é a janela com o preço especial que aparece quando a pessoa tenta sair da página de vendas. Esta aba separa quem clicou em comprar <b>no aviso</b> de quem clicou <b>no botão normal</b> da página. Usa o período e os filtros escolhidos acima. A contagem começou em 25/12 à noite. ⚠️ Aqui são <b>cliques</b> em comprar; as vendas pagas de cada preço você confirma na Payt (cada preço tem o seu checkout).</p>
+<div class="cards" id="sx-cards"></div>
+<div id="sx-dica"></div>
+<h2>O que fez o aviso aparecer</h2>
+<div class="box"><table id="sx-mot"></table></div>
+<h2>Botão normal x aviso de saída</h2>
+<div class="box"><table id="sx-cmp"></table></div>
+<h2>Aviso de saída por dia</h2>
+<div class="box"><table id="sx-dia"></table></div>
+</div>
 </div>
 </main>
 <script>
@@ -136,7 +150,7 @@ function carregar(){
     if(!x.j.ok){$("login").hidden=true;$("app").hidden=false;$("erro2").textContent=x.j.erro||"Erro ao carregar.";return}
     $("erro").textContent="";$("erro2").textContent="";
     $("login").hidden=true;$("app").hidden=false;
-    x.j.days=(x.j.days||[]).filter(function(r){return okD(r.day,INICIO)});desenhar(x.j);abteste(s);
+    x.j.days=(x.j.days||[]).filter(function(r){return okD(r.day,INICIO)});desenhar(x.j);avisoSaida(x.j);abteste(s);
     $("hora").textContent="Atualizado às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
     clearInterval(timer);timer=setInterval(carregar,60000);
   }).catch(function(){$("login").hidden=!!pass();$("erro2").textContent="Sem conexão. Tentando de novo em instantes."});
@@ -221,6 +235,34 @@ $("dev").addEventListener("change",carregar);
 try{var _fb=localStorage.getItem("painel_fb");if(_fb!==null)$("fb").value=_fb}catch(e){}
 $("fb").addEventListener("change",function(){try{localStorage.setItem("painel_fb",$("fb").value)}catch(e){}carregar()});
 if(pass())carregar();else $("login").hidden=false;
+
+function avisoSaida(d){
+  var T={};d.days.forEach(function(r){for(var k in r.c)T[k]=(T[k]||0)+r.c[k]});
+  var sv=(T.sales_view||0)+(T.sales_direto||0),pv=T.pop_view||0,bp=T.buy_pop||0,bt=(T.buy_click||0)+(T.buy_direto||0),bn=Math.max(0,bt-bp);
+  $("sx-cards").innerHTML=
+   card("Viram a página de vendas",n(sv),"pessoas")+
+   card("Viram o aviso de saída",n(pv),pc(pv,sv)+" de quem viu a página")+
+   card("Clicaram comprar no aviso",n(bp),pc(bp,pv)+" de quem viu o aviso")+
+   card("Clicaram comprar no botão normal",n(bn),pc(bn,sv)+" de quem viu a página");
+  var dc="";
+  if(pv<20)dc="⏳ Ainda tem pouca gente vendo o aviso. Espere chegar a umas 50 pessoas para tirar conclusões.";
+  else if(bt>0)dc="💡 "+pc(bp,bt)+" de todos os cliques em comprar vieram do aviso de saída. Se esse número subir muito e os cliques no botão normal caírem em relação aos dias antes do aviso, ele pode estar puxando venda do preço cheio.";
+  $("sx-dica").innerHTML=dc?'<p style="margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#fef9c3;color:#713f12;font-size:.9rem">'+dc+'</p>':"";
+  var M=[["b","Apertou o botão \"voltar\" do celular"],["s","Subiu a página rápido (gesto de sair)"],["c","Foi pro checkout, voltou e ficou 25s sem comprar"],["m","Levou o mouse pra fechar (computador)"]];
+  var h="<tr><th>Motivo</th><th class=\"n\">Viram o aviso</th><th class=\"n\">% dos avisos</th><th class=\"n\">Clicaram comprar</th><th class=\"n\">% que clicou</th></tr>";
+  M.forEach(function(m){var v=T["pv_"+m[0]]||0,c=T["bp_"+m[0]]||0;h+="<tr><td>"+m[1]+"</td><td class=\"n\">"+n(v)+"</td><td class=\"n\">"+pc(v,pv)+"</td><td class=\"n\">"+n(c)+"</td><td class=\"n\">"+pc(c,v)+"</td></tr>"});
+  h+="<tr><td><b>Total</b></td><td class=\"n\"><b>"+n(pv)+"</b></td><td class=\"n\">"+(pv?"100%":"–")+"</td><td class=\"n\"><b>"+n(bp)+"</b></td><td class=\"n\"><b>"+pc(bp,pv)+"</b></td></tr>";
+  $("sx-mot").innerHTML=h;
+  $("sx-cmp").innerHTML="<tr><th>De onde veio o clique</th><th class=\"n\">Cliques em comprar</th><th class=\"n\">% dos cliques</th><th class=\"n\">Por 100 visitas na página</th></tr>"+
+   "<tr><td>Botão normal (preço cheio)</td><td class=\"n\">"+n(bn)+"</td><td class=\"n\">"+pc(bn,bt)+"</td><td class=\"n\">"+(sv?(bn/sv*100).toFixed(1).replace(".",","):"–")+"</td></tr>"+
+   "<tr><td>Aviso de saída (preço especial)</td><td class=\"n\">"+n(bp)+"</td><td class=\"n\">"+pc(bp,bt)+"</td><td class=\"n\">"+(sv?(bp/sv*100).toFixed(1).replace(".",","):"–")+"</td></tr>"+
+   "<tr><td><b>Total</b></td><td class=\"n\"><b>"+n(bt)+"</b></td><td class=\"n\">"+(bt?"100%":"–")+"</td><td class=\"n\"><b>"+(sv?(bt/sv*100).toFixed(1).replace(".",","):"–")+"</b></td></tr>";
+  var r="<tr><th>Dia</th><th class=\"n\">Viram a página</th><th class=\"n\">Viram o aviso</th><th class=\"n\">Comprar no aviso</th><th class=\"n\">Comprar no botão normal</th><th class=\"n\">Comprar por 100 visitas</th></tr>";
+  d.days.slice().sort(function(a,b){return a.day<b.day?1:-1}).forEach(function(x){var c=x.c||{},s=(c.sales_view||0)+(c.sales_direto||0),p=c.pop_view||0,b=c.buy_pop||0,t=(c.buy_click||0)+(c.buy_direto||0);if(!s&&!t)return;var dd=x.day.split("-");r+="<tr><td>"+dd[2]+"/"+dd[1]+"</td><td class=\"n\">"+n(s)+"</td><td class=\"n\">"+n(p)+"</td><td class=\"n\">"+n(b)+"</td><td class=\"n\">"+n(Math.max(0,t-b))+"</td><td class=\"n\">"+(s?(t/s*100).toFixed(1).replace(".",","):"–")+"</td></tr>"});
+  $("sx-dia").innerHTML=r;
+}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".aba");if(!b)return;var k=b.getAttribute("data-aba");[].forEach.call(document.querySelectorAll(".aba"),function(x){x.classList.toggle("on",x===b)});$("aba-quiz").hidden=k!=="quiz";$("aba-sx").hidden=k!=="sx";try{sessionStorage.setItem("painel_aba",k)}catch(x){}});
+(function(){var k="";try{k=sessionStorage.getItem("painel_aba")||""}catch(e){}if(k==="sx"){var b=document.querySelector('.aba[data-aba="sx"]');if(b)b.click()}})();
 </script>
 </body>
 </html>
