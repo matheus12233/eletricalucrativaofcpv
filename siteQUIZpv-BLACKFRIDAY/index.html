@@ -181,6 +181,7 @@ h1,.sub,.q,.load h2,.box h2,.steps li b,.exp-t b,.exp-t u,.cmp .l b,.pf b,.warn 
 
 @keyframes altP{0%,55%,100%{transform:scale(1)}22%{transform:scale(1.07)}}@keyframes altG{0%,55%,100%{opacity:0}22%{opacity:1}}.nv .stk2 .go-pro{position:relative;animation:altP 1.6s ease-in-out infinite!important}.nv .stk2 .go-pro::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(255,255,255,.3);opacity:0;pointer-events:none;animation:altG 1.6s ease-in-out infinite}.nv .stk2 #start2,.nv .stk2 #start2::after{animation-delay:.8s!important}
 </style>
+<style>.vf{max-width:340px;margin:0 auto 8px;text-align:center}.vf-b{height:7px;border-radius:99px;background:#e2e8f0;overflow:hidden}.vf-b i{display:block;height:100%;width:95%;border-radius:99px;background:linear-gradient(90deg,#22c55e,#16a34a)}.vf span{display:block;margin-top:4px;font-size:.74rem;font-weight:700;color:#15803d}.vsl-h{font-size:1.05rem}.vsl-h span{display:block;color:#15803d}.vr{list-style:none;margin:6px auto 8px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-width:360px}.vr li{padding:4px 9px;border-radius:99px;background:#f1f5f9;border:1px solid #e2e8f0;font-size:.74rem;color:#334155;line-height:1.25}.vr b{color:#0f172a}.vsl-s{margin:0 0 6px}.vsl-p{max-width:min(100%,max(280px,calc((100svh - 190px)*.5625)))}.vf{margin-bottom:4px}.vsl-h{margin:2px 0 4px;font-size:.98rem}.vsl-s{font-size:.88rem;margin:0 0 4px}.vr{margin-top:10px}.vsl-n{margin:8px auto 0;max-width:340px;font-size:.84rem;font-weight:700;color:#0f172a;text-align:center}</style>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1490011059909536&ev=PageView&noscript=1"></noscript>
@@ -426,8 +427,16 @@ function result(){
   if(!fired){fired=true;track("fin");try{fbq("track","Lead")}catch(e){}}
   var L=LV[ans[0]===undefined?0:(S[0].lv?S[0].lv[ans[0]]:ans[0])],inc=ans[2]===undefined?null:INC[ans[2]];
   var w=el("div","res");
-  var vs=el("div","vsl");var h=el("h1","vsl-h","Seu diagnóstico está sendo preparado…");h.tabIndex=-1;vs.appendChild(h);
-  var vp=el("div","vsl-p");vp.innerHTML='<vturb-smartplayer id="ab-6b077872740ed70a317c2f7a" style="display:block;margin:0 auto;width:100%"></vturb-smartplayer>';vs.appendChild(el("p","vsl-s","▶ Dê o play e assista até o final para ver o seu resultado."));vs.appendChild(vp);
+  var vs=el("div","vsl");
+  var vf=el("div","vf");vf.innerHTML='<div class="vf-b"><i></i></div><span>Falta só esta etapa: assistir o seu resultado</span>';vs.appendChild(vf);
+  var h=el("h1","vsl-h");h.innerHTML='Seu diagnóstico está pronto. <span>Aperte o play e veja o seu plano para começar na elétrica.</span>';h.tabIndex=-1;vs.appendChild(h);
+  var cs="";try{cs=sessionStorage.getItem("qz_caso")||""}catch(e){}
+  var LB=cs==="area"?["Experiência","Na hora de cobrar","Compromisso"]:cs==="zero"?["Ponto de partida","O que mais te trava","Compromisso"]:["Nível","Fim do mês","Compromisso"],IX=[0,4,12],ul=el("ul","vr");
+  IX.forEach(function(x,n){var q=S[x],a=ans[x];if(!q||!q.o||a===undefined||a===null)return;var li=el("li");li.innerHTML="<b>"+LB[n]+":</b> ";li.appendChild(document.createTextNode(q.o[a]));ul.appendChild(li)});
+  vs.appendChild(el("p","vsl-s","🔊 Aumente o volume e aperte o play 👇"));
+  var vp=el("div","vsl-p");vp.innerHTML='<vturb-smartplayer id="ab-6b077872740ed70a317c2f7a" style="display:block;margin:0 auto;width:100%"></vturb-smartplayer>';vs.appendChild(vp);
+  vs.appendChild(el("p","vsl-n","O botão para garantir o seu plano aparece durante o vídeo."));
+  if(ul.children.length)vs.appendChild(ul);
   w.appendChild(vs);
   stage.appendChild(w);
   vtLoad();
