@@ -18,39 +18,32 @@ module.exports = async (req, res) => {
     const src = cleanSrc(body.s);
     const dv = body.d === 'm' || body.d === 'c' ? body.d : null;
     const vr = body.v === 'a' || body.v === 'b' || body.v === 'c' || body.v === 'd' || body.v === 'e' || body.v === 'f' || body.v === 'g' || body.v === 'h' || body.v === 'i' || body.v === 'j' ? body.v : null;
-    const kAll = `q:${day}:all`;
-    const cmds = [
-      ['HINCRBY', kAll, e, 1],
-      ['EXPIRE', kAll, TTL],
-    ];
-    if (src !== 'all') {
-      const kSrc = `q:${day}:s:${src}`;
-      cmds.push(['HINCRBY', kSrc, e, 1], ['EXPIRE', kSrc, TTL], ['SADD', 'q:sources', src]);
-    }
+    // Economia de comandos: só soma (HINCRBY). A validade (EXPIRE) e a lista de origens
+    // são gravadas uma vez por visita, no evento "view" / "sales_view".
+    const first = e === 'view' || e === 'sales_view';
+    const keys = [`q:${day}:all`];
+    if (src !== 'all') keys.push(`q:${day}:s:${src}`);
     if (dv) {
-      const kDv = `q:${day}:dv:${dv}`;
-      cmds.push(['HINCRBY', kDv, e, 1], ['EXPIRE', kDv, TTL]);
-      if (src !== 'all') {
-        const kSd = `q:${day}:s:${src}:dv:${dv}`;
-        cmds.push(['HINCRBY', kSd, e, 1], ['EXPIRE', kSd, TTL]);
-      }
+      keys.push(`q:${day}:dv:${dv}`);
+      if (src !== 'all') keys.push(`q:${day}:s:${src}:dv:${dv}`);
     }
     if (vr) {
-      const kV = `q:${day}:v:${vr}`;
-      cmds.push(['HINCRBY', kV, e, 1], ['EXPIRE', kV, TTL]);
-      if (dv) {
-        const kVd = `q:${day}:v:${vr}:dv:${dv}`;
-        cmds.push(['HINCRBY', kVd, e, 1], ['EXPIRE', kVd, TTL]);
-      }
+      keys.push(`q:${day}:v:${vr}`);
+      if (dv) keys.push(`q:${day}:v:${vr}:dv:${dv}`);
     }
     if (body.f === 1 || body.f === '1') {
       const F = `q:${day}:fb`;
-      cmds.push(['HINCRBY', `${F}:all`, e, 1], ['EXPIRE', `${F}:all`, TTL]);
-      if (dv) cmds.push(['HINCRBY', `${F}:dv:${dv}`, e, 1], ['EXPIRE', `${F}:dv:${dv}`, TTL]);
+      keys.push(`${F}:all`);
+      if (dv) keys.push(`${F}:dv:${dv}`);
       if (vr) {
-        cmds.push(['HINCRBY', `${F}:v:${vr}`, e, 1], ['EXPIRE', `${F}:v:${vr}`, TTL]);
-        if (dv) cmds.push(['HINCRBY', `${F}:v:${vr}:dv:${dv}`, e, 1], ['EXPIRE', `${F}:v:${vr}:dv:${dv}`, TTL]);
+        keys.push(`${F}:v:${vr}`);
+        if (dv) keys.push(`${F}:v:${vr}:dv:${dv}`);
       }
+    }
+    const cmds = keys.map((k) => ['HINCRBY', k, e, 1]);
+    if (first) {
+      keys.forEach((k) => cmds.push(['EXPIRE', k, TTL]));
+      if (src !== 'all') cmds.push(['SADD', 'q:sources', src]);
     }
     await pipeline(cmds);
     return res.status(204).end();
