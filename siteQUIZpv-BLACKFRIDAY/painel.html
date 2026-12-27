@@ -250,7 +250,7 @@ function avisoSaida(d){
   if(pv<20)dc="⏳ Ainda tem pouca gente vendo o aviso. Espere chegar a umas 50 pessoas para tirar conclusões.";
   else if(bt>0)dc="💡 "+pc(bp,bt)+" de todos os cliques em comprar vieram do aviso de saída. Se esse número subir muito e os cliques no botão normal caírem em relação aos dias antes do aviso, ele pode estar puxando venda do preço cheio.";
   $("sx-dica").innerHTML=dc?'<p style="margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#fef9c3;color:#713f12;font-size:.9rem">'+dc+'</p>':"";
-  var M=[["b","Apertou o botão \"voltar\" do celular"],["s","Subiu a página rápido (gesto de sair)"],["c","Foi pro checkout, voltou e ficou 25s sem comprar"],["m","Levou o mouse pra fechar (computador)"]];
+  var M=[["b","Apertou o botão \"voltar\" do celular"],["s","Subiu a página rápido (gesto de sair)"],["c","Foi pro checkout, voltou e ficou 25s sem comprar"],["v","Saiu da página (outro app ou aba) por mais de 1 min e voltou"],["m","Levou o mouse pra fechar (computador)"]];
   var h="<tr><th>Motivo</th><th class=\"n\">Viram o aviso</th><th class=\"n\">% dos avisos</th><th class=\"n\">Clicaram comprar</th><th class=\"n\">% que clicou</th></tr>";
   M.forEach(function(m){var v=T["pv_"+m[0]]||0,c=T["bp_"+m[0]]||0;h+="<tr><td>"+m[1]+"</td><td class=\"n\">"+n(v)+"</td><td class=\"n\">"+pc(v,pv)+"</td><td class=\"n\">"+n(c)+"</td><td class=\"n\">"+pc(c,v)+"</td></tr>"});
   h+="<tr><td><b>Total</b></td><td class=\"n\"><b>"+n(pv)+"</b></td><td class=\"n\">"+(pv?"100%":"–")+"</td><td class=\"n\"><b>"+n(bp)+"</b></td><td class=\"n\"><b>"+pc(bp,pv)+"</b></td></tr>";

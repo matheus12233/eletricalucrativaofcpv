@@ -661,17 +661,17 @@ document.getElementById("sx-b").addEventListener("click",fechar);
 /* computador: o mouse sai pelo topo da janela (indo para fechar a aba ou voltar) */
 document.addEventListener("mouseout",function(e){if(!e.relatedTarget&&e.clientY<=0)abrir(false,"m")});
 /* celular: saiu da página (trocou de app ou de aba) e voltou */
-var saiu=false;document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(Date.now()-t0>=MIN)saiu=true}else if(saiu){saiu=false;setTimeout(abrir,400)}});
+var saiu=0,foiCk=false;document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){saiu=(!foiCk&&Date.now()-t0>=MIN)?Date.now():0}else{var fora=saiu?Date.now()-saiu:0;saiu=0;if(fora>=60000)setTimeout(function(){abrir(false,"v")},400)}});
 /* botão voltar: no 1º toque cria uma parada no histórico; ao voltar mostra o aviso uma vez; no 2º voltar sai normal */
 function arm(){if(armed||shown)return;armed=true;try{history.pushState({sx:1},"",location.pathname+location.hash)}catch(e){}}
 ["click","touchend","pointerup","keydown"].forEach(function(ev){document.addEventListener(ev,arm,{passive:true})});
 window.addEventListener("popstate",function(){if(!armed)return;armed=false;if(!abrir(true,"b")){try{history.back()}catch(e){}}});
 /* celular: rolou bem a página e subiu rápido de volta (gesto de quem vai sair) */
-window.addEventListener("scroll",function(){var y=window.scrollY,t=Date.now(),dt=t-lastT;if(y>maxY)maxY=y;if(dt>0&&maxY>window.innerHeight*2&&lastY-y>0&&(lastY-y)/dt>3&&y<maxY*.6)abrir(false,"s");lastY=y;lastT=t},{passive:true});
+window.addEventListener("scroll",function(){var y=window.scrollY,t=Date.now(),dt=t-lastT;if(y>maxY)maxY=y;if(dt>0&&t-t0>=60000&&maxY>window.innerHeight*3&&lastY-y>0&&(lastY-y)/dt>5&&y<maxY*.4)abrir(false,"s");lastY=y;lastT=t},{passive:true});
 /* foi para o checkout e voltou sem comprar */
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="checkout.payt.com.br"]');if(a&&a.id!=="sx-b"){if(ckT){clearTimeout(ckT);ckT=null}try{sessionStorage.setItem("sx_ck","1")}catch(e){}}},true);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="checkout.payt.com.br"]');if(a&&a.id!=="sx-b"){foiCk=true;if(ckT){clearTimeout(ckT);ckT=null}try{sessionStorage.setItem("sx_ck","1")}catch(e){}}},true);
 var ckT=null;
-function voltouCk(){var v=null;try{v=sessionStorage.getItem("sx_ck")}catch(e){}if(v){try{sessionStorage.removeItem("sx_ck")}catch(e){}ckT=setTimeout(function(){ckT=null;abrir(true,"c")},25000)}}
+function voltouCk(){foiCk=false;var v=null;try{v=sessionStorage.getItem("sx_ck")}catch(e){}if(v){try{sessionStorage.removeItem("sx_ck")}catch(e){}ckT=setTimeout(function(){ckT=null;abrir(true,"c")},25000)}}
 window.addEventListener("pageshow",function(e){if(e.persisted)voltouCk()});
 if(/payt\.com\.br/.test(document.referrer))voltouCk();
 })();
