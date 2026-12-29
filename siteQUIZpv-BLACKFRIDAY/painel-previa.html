@@ -74,6 +74,7 @@ tr:last-child td{border-bottom:0}
 <button class="mini" id="sair">Sair</button>
 </div>
 <div class="erro" id="erro2"></div>
+<div class="abas"><button type="button" class="aba on" data-aba="quiz">📊 Quiz e vendas</button><button type="button" class="aba" data-aba="sx">🚪 Aviso de saída</button></div>
 <div id="aba-quiz">
 <p id="fbnota" style="margin:2px 0 10px;font-size:.84rem;color:#64748b">📣 “Só anúncios do Facebook/Instagram” conta quem chegou por um anúncio ou link do Facebook/Instagram (e volta em até 7 dias). Essa contagem começou em 19/12.</p>
 <div class="cards" id="cards"></div>
@@ -87,6 +88,17 @@ tr:last-child td{border-bottom:0}
 <div id="resp"></div>
 <h2>Por dia</h2>
 <div class="box"><table id="dia"></table></div>
+</div>
+<div id="aba-sx" hidden>
+<p style="margin:2px 0 12px;font-size:.86rem;color:#64748b">O aviso de saída é a janela com o preço especial que aparece quando a pessoa tenta sair da página de vendas. Esta aba separa quem clicou em comprar <b>no aviso</b> de quem clicou <b>no botão normal</b> da página. Usa o período e os filtros escolhidos acima. A contagem começou em 25/12 à noite. Até 26/12 à tarde, quem clicava no botão normal e depois no aviso contava só no aviso; isso foi corrigido. ⚠️ Aqui são <b>cliques</b> em comprar; as vendas pagas de cada preço você confirma na Payt (cada preço tem o seu checkout).</p>
+<div class="cards" id="sx-cards"></div>
+<div id="sx-dica"></div>
+<h2>O que fez o aviso aparecer</h2>
+<div class="box"><table id="sx-mot"></table></div>
+<h2>Botão normal x aviso de saída</h2>
+<div class="box"><table id="sx-cmp"></table></div>
+<h2>Aviso de saída por dia</h2>
+<div class="box"><table id="sx-dia"></table></div>
 </div>
 </div>
 </main>
@@ -113,8 +125,8 @@ var FIM="fin";var INICIO="2026-12-19";var ABINICIO="2026-12-20";
 var Q=[];TELAS.forEach(function(x,k){if(x.o)Q.push({n:k+1,t:(k+1)+". "+x.t,o:x.o})});
 var ETAPAS=[["view","Abriram o quiz"],["start","Clicaram em \"Responder teste\""]];
 TELAS.forEach(function(x,k){ETAPAS.push(["s_"+(k+1),"Passaram da tela "+(k+1)+" ("+x.t+")"])});
-ETAPAS.push(["fin","Terminaram o quiz (chegaram no vídeo)"]);
-ETAPAS.push(["buy_click","Clicaram em comprar (foram pro checkout)"]);
+ETAPAS.push(["fin","Terminaram o quiz (viram o resultado)"]);
+ETAPAS.push(["sales_view","Chegaram na página de vendas"],["buy_click","Clicaram em comprar"]);
 function $(id){return document.getElementById(id)}
 function n(v){return (v||0).toLocaleString("pt-BR")}
 function pc(a,b){return b>0?(a/b*100).toFixed(1).replace(".",",")+"%":"–"}
@@ -138,7 +150,7 @@ function carregar(){
     if(!x.j.ok){$("login").hidden=true;$("app").hidden=false;$("erro2").textContent=x.j.erro||"Erro ao carregar.";return}
     $("erro").textContent="";$("erro2").textContent="";
     $("login").hidden=true;$("app").hidden=false;
-    x.j.days=(x.j.days||[]).filter(function(r){return okD(r.day,INICIO)});desenhar(x.j);abteste(s);
+    x.j.days=(x.j.days||[]).filter(function(r){return okD(r.day,INICIO)});desenhar(x.j);avisoSaida(x.j);abteste(s);
     $("hora").textContent="Atualizado às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
     clearInterval(timer);timer=setInterval(carregar,60000);
   }).catch(function(){$("login").hidden=!!pass();$("erro2").textContent="Sem conexão. Tentando de novo em instantes."});
@@ -147,9 +159,9 @@ function carregar(){
 function abteste(s){
   var vs=["h","j"],nm={h:"A · capa antiga (a que já rodava)",j:"B · capa nova (foto apontando)"};
   Promise.all(vs.map(function(v){return fetch("/api/stats?days="+DD()+"&dev="+$("dev").value+"&fb="+$("fb").value+"&var="+v,{headers:{"x-painel-senha":s},cache:"no-store"}).then(function(r){return r.json()}).catch(function(){return{}})})).then(function(rs){
-    var h="<tr><th>Versão</th><th>Abriram</th><th>Começaram</th><th>Terminaram</th><th>Clicaram comprar</th></tr>",best=-1,bi=-1,L=[];
+    var h="<tr><th>Versão</th><th>Abriram</th><th>Começaram</th><th>Terminaram</th><th>Foram p/ vendas</th><th>Clicaram comprar</th></tr>",best=-1,bi=-1,L=[];
     rs.forEach(function(j,k){var T={};(j.days||[]).filter(function(r){return okD(r.day,ABINICIO)}).forEach(function(r){for(var q in r.c)T[q]=(T[q]||0)+r.c[q]});var v=T.view||0,st=T.start||0,f=T[FIM]||0,sv=T.sales_view||0,bc=T.buy_click||0;L.push([v,st,f,sv,bc]);var tx=v>0?bc/v:0;if(vs.length>1&&v>=30&&tx>best){best=tx;bi=k}});
-    L.forEach(function(x,k){h+="<tr"+(k===bi?" style=\"background:#ecfdf5\"":"")+"><td><b>"+nm[vs[k]]+"</b>"+(k===bi?" 🏆":"")+"</td><td>"+n(x[0])+"</td><td>"+n(x[1])+" ("+pc(x[1],x[0])+")</td><td>"+n(x[2])+" ("+pc(x[2],x[0])+")</td><td>"+n(x[4])+" ("+pc(x[4],x[0])+")</td></tr>"});
+    L.forEach(function(x,k){h+="<tr"+(k===bi?" style=\"background:#ecfdf5\"":"")+"><td><b>"+nm[vs[k]]+"</b>"+(k===bi?" 🏆":"")+"</td><td>"+n(x[0])+"</td><td>"+n(x[1])+" ("+pc(x[1],x[0])+")</td><td>"+n(x[2])+" ("+pc(x[2],x[0])+")</td><td>"+n(x[3])+" ("+pc(x[3],x[0])+")</td><td>"+n(x[4])+" ("+pc(x[4],x[0])+")</td></tr>"});
     $("ab").innerHTML=h;
   });
 }
@@ -165,9 +177,9 @@ function desenhar(d){
 
   $("cards").innerHTML=
    card("Abriram o quiz",n(v),"pessoas")+
-   card("Chegaram no vídeo",pc(fim,v),n(fim)+" de "+n(v)+" terminaram o quiz")+
-   card("Clicaram em comprar",n(bc),pc(bc,fim)+" de quem chegou no vídeo")+
-   card("Cliques em comprar por 100 visitas",(v?(bc/v*100).toFixed(1).replace(".",","):"–"),"de quem abriu o quiz");
+   card("Terminaram o quiz",pc(fim,v),n(fim)+" de "+n(v))+
+   card("Viram a página de vendas",n(sv),pc(sv,fim)+" de quem terminou")+
+   card("Clicaram em comprar",n(bc),pc(bc,sv)+" de quem viu a venda");
 
   /* funil */
   var rows="",prev=null,pior=-1,piorPerda=0,linhas=[];
@@ -203,10 +215,10 @@ function desenhar(d){
   $("resp").innerHTML=h;
 
   /* por dia */
-  var t='<tr><th>Dia</th><th class="n">Abriram</th><th class="n">Terminaram</th><th class="n">% terminou</th><th class="n">Clicaram em comprar</th></tr>';
+  var t='<tr><th>Dia</th><th class="n">Abriram</th><th class="n">Terminaram</th><th class="n">% terminou</th><th class="n">Viram a venda</th><th class="n">Clicaram em comprar</th></tr>';
   d.days.forEach(function(r){
     var p=r.day.split("-");var dia=p[2]+"/"+p[1];
-    t+='<tr><td>'+dia+'</td><td class="n">'+n(r.c.view)+'</td><td class="n">'+n(r.c[FIM])+'</td><td class="n">'+pc(r.c[FIM]||0,r.c.view||0)+'</td><td class="n">'+n(r.c.buy_click)+'</td></tr>';
+    t+='<tr><td>'+dia+'</td><td class="n">'+n(r.c.view)+'</td><td class="n">'+n(r.c[FIM])+'</td><td class="n">'+pc(r.c[FIM]||0,r.c.view||0)+'</td><td class="n">'+n(r.c.sales_view)+'</td><td class="n">'+n(r.c.buy_click)+'</td></tr>';
   });
   $("dia").innerHTML=t;
 }
@@ -227,31 +239,32 @@ if(pass())carregar();else $("login").hidden=false;
 function avisoSaida(d){
   function NM(c){var t=(c.buy_click||0)+(c.buy_direto||0),b=c.buy_pop||0;return c.buy_norm!=null?c.buy_norm:Math.max(0,t-b)}
   var T={},NN=0;d.days.forEach(function(r){for(var k in r.c)T[k]=(T[k]||0)+r.c[k];NN+=NM(r.c||{})});
-  var sv=T[FIM]||0,pv=T.pop_view||0,bp=T.buy_pop||0,bt=(T.buy_click||0)+(T.buy_direto||0),bn=NN,pk=T.pop_pos_ck||0;
+  var sv=(T.sales_view||0)+(T.sales_direto||0),pv=T.pop_view||0,bp=T.buy_pop||0,bt=(T.buy_click||0)+(T.buy_direto||0),bn=NN,pk=T.pop_pos_ck||0;
   $("sx-cards").innerHTML=
-   card("Chegaram no vídeo",n(sv),"pessoas")+
-   card("Viram o aviso de saída",n(pv),pc(pv,sv)+" de quem chegou no vídeo")+
+   card("Viram a página de vendas",n(sv),"pessoas")+
+   card("Viram o aviso de saída",n(pv),pc(pv,sv)+" de quem viu a página")+
    card("Clicaram comprar no aviso",n(bp),pc(bp,pv)+" de quem viu o aviso")+
-   card("Clicaram comprar no botão do vídeo",n(bn),pc(bn,sv)+" de quem chegou no vídeo")+
-   card("Foram pro checkout pelo vídeo e depois clicaram no aviso",n(pk),pc(pk,bp)+" dos cliques no aviso");
+   card("Clicaram comprar no botão normal",n(bn),pc(bn,sv)+" de quem viu a página")+
+   card("Foram pro checkout normal e depois compraram no aviso",n(pk),pc(pk,bp)+" dos cliques no aviso");
   var dc="";
   if(pv<20)dc="⏳ Ainda tem pouca gente vendo o aviso. Espere chegar a umas 50 pessoas para tirar conclusões.";
-  else if(bt>0)dc="💡 "+pc(bp,bt)+" de todos os cliques em comprar vieram do aviso de saída. Se esse número subir muito e os cliques no botão do vídeo caírem em relação aos dias antes do aviso, ele pode estar puxando venda do preço cheio.";
+  else if(bt>0)dc="💡 "+pc(bp,bt)+" de todos os cliques em comprar vieram do aviso de saída. Se esse número subir muito e os cliques no botão normal caírem em relação aos dias antes do aviso, ele pode estar puxando venda do preço cheio.";
   $("sx-dica").innerHTML=dc?'<p style="margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#fef9c3;color:#713f12;font-size:.9rem">'+dc+'</p>':"";
-  var M=[["b","Apertou o botão \"voltar\" do celular"],["s","Subiu a página rápido (só na antiga página de vendas)"],["c","Foi pro checkout, voltou e ficou 25s sem comprar"],["v","Saiu da página (outro app ou aba) por mais de 1 min e voltou"],["m","Levou o mouse pra fechar (computador)"]];
+  var M=[["b","Apertou o botão \"voltar\" do celular"],["s","Subiu a página rápido (gesto de sair)"],["c","Foi pro checkout, voltou e ficou 25s sem comprar"],["v","Saiu da página (outro app ou aba) por mais de 1 min e voltou"],["m","Levou o mouse pra fechar (computador)"]];
   var h="<tr><th>Motivo</th><th class=\"n\">Viram o aviso</th><th class=\"n\">% dos avisos</th><th class=\"n\">Clicaram comprar</th><th class=\"n\">% que clicou</th></tr>";
   M.forEach(function(m){var v=T["pv_"+m[0]]||0,c=T["bp_"+m[0]]||0;h+="<tr><td>"+m[1]+"</td><td class=\"n\">"+n(v)+"</td><td class=\"n\">"+pc(v,pv)+"</td><td class=\"n\">"+n(c)+"</td><td class=\"n\">"+pc(c,v)+"</td></tr>"});
   h+="<tr><td><b>Total</b></td><td class=\"n\"><b>"+n(pv)+"</b></td><td class=\"n\">"+(pv?"100%":"–")+"</td><td class=\"n\"><b>"+n(bp)+"</b></td><td class=\"n\"><b>"+pc(bp,pv)+"</b></td></tr>";
   $("sx-mot").innerHTML=h;
-  $("sx-cmp").innerHTML="<tr><th>De onde veio o clique</th><th class=\"n\">Cliques em comprar</th><th class=\"n\">% dos cliques</th><th class=\"n\">Por 100 que chegaram no vídeo</th></tr>"+
-   "<tr><td>Botão do vídeo (preço cheio)</td><td class=\"n\">"+n(bn)+"</td><td class=\"n\">"+pc(bn,bn+bp)+"</td><td class=\"n\">"+(sv?(bn/sv*100).toFixed(1).replace(".",","):"–")+"</td></tr>"+
+  $("sx-cmp").innerHTML="<tr><th>De onde veio o clique</th><th class=\"n\">Cliques em comprar</th><th class=\"n\">% dos cliques</th><th class=\"n\">Por 100 visitas na página</th></tr>"+
+   "<tr><td>Botão normal (preço cheio)</td><td class=\"n\">"+n(bn)+"</td><td class=\"n\">"+pc(bn,bn+bp)+"</td><td class=\"n\">"+(sv?(bn/sv*100).toFixed(1).replace(".",","):"–")+"</td></tr>"+
    "<tr><td>Aviso de saída (preço especial)</td><td class=\"n\">"+n(bp)+"</td><td class=\"n\">"+pc(bp,bn+bp)+"</td><td class=\"n\">"+(sv?(bp/sv*100).toFixed(1).replace(".",","):"–")+"</td></tr>"+
    "<tr><td><b>Total</b></td><td class=\"n\"><b>"+n(bn+bp)+"</b></td><td class=\"n\">"+(bn+bp?"100%":"–")+"</td><td class=\"n\"><b>"+(sv?((bn+bp)/sv*100).toFixed(1).replace(".",","):"–")+"</b></td></tr>";
-  var r="<tr><th>Dia</th><th class=\"n\">Chegaram no vídeo</th><th class=\"n\">Viram o aviso</th><th class=\"n\">Comprar no aviso</th><th class=\"n\">Comprar no botão do vídeo</th><th class=\"n\">Comprar por 100 no vídeo</th></tr>";
-  d.days.slice().sort(function(a,b){return a.day<b.day?1:-1}).forEach(function(x){var c=x.c||{},s=c[FIM]||0,p=c.pop_view||0,b=c.buy_pop||0,t=(c.buy_click||0)+(c.buy_direto||0);if(!s&&!t)return;var dd=x.day.split("-");r+="<tr><td>"+dd[2]+"/"+dd[1]+"</td><td class=\"n\">"+n(s)+"</td><td class=\"n\">"+n(p)+"</td><td class=\"n\">"+n(b)+"</td><td class=\"n\">"+n(NM(c))+"</td><td class=\"n\">"+(s?(t/s*100).toFixed(1).replace(".",","):"–")+"</td></tr>"});
+  var r="<tr><th>Dia</th><th class=\"n\">Viram a página</th><th class=\"n\">Viram o aviso</th><th class=\"n\">Comprar no aviso</th><th class=\"n\">Comprar no botão normal</th><th class=\"n\">Comprar por 100 visitas</th></tr>";
+  d.days.slice().sort(function(a,b){return a.day<b.day?1:-1}).forEach(function(x){var c=x.c||{},s=(c.sales_view||0)+(c.sales_direto||0),p=c.pop_view||0,b=c.buy_pop||0,t=(c.buy_click||0)+(c.buy_direto||0);if(!s&&!t)return;var dd=x.day.split("-");r+="<tr><td>"+dd[2]+"/"+dd[1]+"</td><td class=\"n\">"+n(s)+"</td><td class=\"n\">"+n(p)+"</td><td class=\"n\">"+n(b)+"</td><td class=\"n\">"+n(NM(c))+"</td><td class=\"n\">"+(s?(t/s*100).toFixed(1).replace(".",","):"–")+"</td></tr>"});
   $("sx-dia").innerHTML=r;
 }
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".aba");if(!b)return;var k=b.getAttribute("data-aba");[].forEach.call(document.querySelectorAll(".aba"),function(x){x.classList.toggle("on",x===b)});$("aba-quiz").hidden=k!=="quiz";try{sessionStorage.setItem("painel_aba",k)}catch(x){}});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".aba");if(!b)return;var k=b.getAttribute("data-aba");[].forEach.call(document.querySelectorAll(".aba"),function(x){x.classList.toggle("on",x===b)});$("aba-quiz").hidden=k!=="quiz";$("aba-sx").hidden=k!=="sx";try{sessionStorage.setItem("painel_aba",k)}catch(x){}});
+(function(){var k="";try{k=sessionStorage.getItem("painel_aba")||""}catch(e){}if(k==="sx"){var b=document.querySelector('.aba[data-aba="sx"]');if(b)b.click()}})();
 </script>
 </body>
 </html>
