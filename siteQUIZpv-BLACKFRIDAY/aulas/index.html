@@ -25,7 +25,7 @@ h1{font-size:23px;font-weight:800;margin:4px 0 4px;line-height:1.2}h2{font-size:
 .mut{color:var(--cz);font-size:15px;margin:0 0 14px}
 .card{background:var(--gr);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
 .hoje{border:2px solid var(--am);background:linear-gradient(160deg,#272006,#1b1f26 60%)}
-.tag{display:table;background:var(--am);color:#111;font-weight:800;font-size:12px;border-radius:99px;padding:3px 10px;margin-bottom:8px}
+.tag{display:inline-block;background:var(--am);color:#111;font-weight:800;font-size:12px;border-radius:99px;padding:3px 10px;margin-bottom:8px}
 .bar{height:12px;border-radius:99px;background:#2a2f38;overflow:hidden;margin:10px 0 6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--am),#ffdd55);border-radius:99px;transition:width .4s}
 .btn{display:block;width:100%;border:0;border-radius:14px;padding:15px 14px;font:inherit;font-weight:800;font-size:17px;text-align:center;cursor:pointer;text-decoration:none}
 .btn-am{background:var(--am);color:#111}.btn-vd{background:var(--vd);color:#06240f}.btn-cz{background:var(--gr);color:var(--tx);border:1px solid var(--bd)}
@@ -48,7 +48,7 @@ ul.r{margin:0;padding-left:20px}ul.r li{margin:0 0 8px}
 .alerta{border-left:4px solid #ef4444;background:#2a1414;border-radius:12px;padding:12px 14px;font-size:15px;margin:0 0 12px}
 .nav2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .feito{color:var(--vd);font-weight:800;text-align:center;margin:4px 0 0}
-.inst{font-size:15px}.inst ol{margin:6px 0 0;padding-left:20px}
+.inst{font-size:15px}.dev{background:#2a2410;border:1px dashed var(--am);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:15px;line-height:1.4}.dev b{display:block;color:var(--am);font-size:16px;margin-bottom:2px}.inst ol{margin:6px 0 0;padding-left:20px}
 </style>
 </head><body>
 <header><img src="../img/logo-branco.webp" alt="Elétrica Lucrativa" width="88" height="69"><b>Elétrica Lucrativa<span>Aulas em vídeo</span></b><button class="voltar" id="voltar" hidden>‹ Voltar</button></header>
@@ -102,7 +102,7 @@ function pct(n,t){return t?Math.round(n/t*100):0}
 function prox(){var ok=L();for(var i=0;i<A.length;i++)if(!ok[A[i].k])return A[i];return null}
 function tab(v){document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-v")===v)})}
 function inicio(){tab("inicio");vb.hidden=true;var ok=L(),feitas=A.filter(function(a){return ok[a.k]}).length,p=prox();
- var h='<h1>Olá! Bora pra aula de hoje? 👷</h1><p class="mut">Uma aula por dia e, em poucas semanas, você já faz os serviços mais pedidos.</p>';
+ var h='<div class="dev"><b>🚧 App em desenvolvimento</b>As aulas em vídeo estão sendo gravadas e vão sendo liberadas aos poucos. Tenha paciência e aguarde: toda semana tem novidade por aqui! 🙏</div><h1>Olá! Bora pra aula de hoje? 👷</h1><p class="mut">Uma aula por dia e, em poucas semanas, você já faz os serviços mais pedidos.</p>';
  h+='<div class="card hoje"><span class="tag">SEU PROGRESSO</span><b style="font-size:18px">'+feitas+' de '+A.length+' aulas concluídas</b><div class="bar"><i style="width:'+pct(feitas,A.length)+'%"></i></div>';
  if(p)h+='<p class="mut" style="margin:6px 0 12px">Próxima: <b style="color:#fff">'+esc(p.t)+'</b></p><button class="btn btn-am" onclick="go(\'#a/'+p.k+'\')">▶ Continuar de onde parei</button>';
  else h+='<p style="margin:8px 0 0;font-weight:800;color:var(--vd)">🎉 Você concluiu todas as aulas!</p>';
@@ -111,11 +111,11 @@ function mods(){var ok=L(),h="";M.forEach(function(m){var f=m.a.filter(function(
 function aulas(){tab("aulas");vb.hidden=true;app.innerHTML='<h1>Todas as aulas</h1><p class="mut">Siga na ordem: cada módulo prepara o próximo.</p>'+mods();scrollTo(0,0)}
 function modulo(id){var m=M.filter(function(x){return x.id===id})[0];if(!m)return inicio();tab("aulas");vb.hidden=false;vb.onclick=function(){go("#aulas")};var ok=L();
  var h='<div style="font-size:34px">'+m.ic+'</div><h1>'+esc(m.t)+'</h1><p class="mut">'+esc(m.s)+'</p><div class="card lista">';
- m.a.forEach(function(a){h+='<div class="aul'+(ok[a.k]?' ok':'')+'" onclick="go(\'#a/'+a.k+'\')"><span class="n">'+(ok[a.k]?'✓':a.n)+'</span><div><b>'+esc(a.t)+'</b><small>'+a.d+(a.v?' · 🎬 vídeo':' · em breve')+'</small></div></div>'});
+ m.a.forEach(function(a){h+='<div class="aul'+(ok[a.k]?' ok':'')+'" onclick="go(\'#a/'+a.k+'\')"><span class="n">'+(ok[a.k]?'✓':a.n)+'</span><div><b>'+esc(a.t)+'</b><small>'+a.d+(a.v?' · 🎬 vídeo':' · em produção')+'</small></div></div>'});
  app.innerHTML=h+'</div>';scrollTo(0,0)}
 function aula(k){var a=A.filter(function(x){return x.k===k})[0];if(!a)return inicio();var m=M[a.mi];tab("aulas");vb.hidden=false;vb.onclick=function(){go("#m/"+m.id)};var ok=L();
  var h='<span class="tag">'+m.ic+' '+esc(m.t)+' · Aula '+a.n+'</span><h1>'+esc(a.t)+'</h1><p class="mut">⏱ '+a.d+'</p>';
- h+='<div class="vid">'+(a.v?'<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(a.v)+'?rel=0&modestbranding=1&playsinline=1" title="'+esc(a.t)+'" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>':'<div class="breve"><i>🎬</i><b>Vídeo em breve</b><span>Enquanto isso, leia o resumo abaixo e o capítulo do guia.</span></div>')+'</div>';
+ h+='<div class="vid">'+(a.v?'<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(a.v)+'?rel=0&modestbranding=1&playsinline=1" title="'+esc(a.t)+'" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>':'<div class="breve"><i>🚧</i><b>Vídeo em produção</b><span>Esta aula está sendo gravada. Tenha paciência e aguarde! Enquanto isso, leia o resumo abaixo e o capítulo do guia.</span></div>')+'</div>';
  if(m.id==="pratica")h+='<div class="alerta">⚠️ Antes de qualquer serviço: <b>desligue o disjuntor e teste</b> se a energia acabou.</div>';
  h+='<div class="card"><h2 style="margin-top:0">O que você vai aprender</h2><ul class="r">'+a.r.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul></div>';
  if(a.m)h+='<div class="card"><h2 style="margin-top:0">O que você vai precisar</h2><div class="mat">'+a.m.map(function(x){return'<span>'+esc(x)+'</span>'}).join("")+'</div></div>';
