@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111317">
+<meta name="robots" content="noindex,nofollow">
+<title>Aulas · Elétrica Lucrativa</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/logo-branco.webp">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Elétrica Aulas">
+<style>
+@font-face{font-family:P;font-weight:400;font-display:swap;src:url(../fonts/poppins-400.woff2)}
+@font-face{font-family:P;font-weight:600;font-display:swap;src:url(../fonts/poppins-600.woff2)}
+@font-face{font-family:P;font-weight:800;font-display:swap;src:url(../fonts/poppins-800.woff2)}
+:root{--am:#FFC400;--pr:#111317;--gr:#1b1f26;--bd:#2a2f38;--tx:#f3f4f6;--cz:#9ca3af;--vd:#22c55e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--pr);color:var(--tx);font-family:P,system-ui,Arial,sans-serif;font-size:17px;line-height:1.45}
+header{position:sticky;top:0;z-index:5;background:var(--pr);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px}
+header img{width:44px;height:auto}header b{font-size:15px;line-height:1.15;font-weight:800}header b span{color:var(--am);display:block;font-size:12px;font-weight:600}
+.voltar{margin-left:auto;background:var(--gr);border:1px solid var(--bd);color:var(--tx);font:inherit;font-size:14px;font-weight:600;border-radius:10px;padding:7px 12px}
+main{padding:14px 16px calc(96px + env(safe-area-inset-bottom));max-width:620px;margin:0 auto}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#0b0c0f;border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:none;border:0;color:var(--cz);font:inherit;font-size:12px;padding:8px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button i{font-style:normal;font-size:22px}nav button.on{color:var(--am);font-weight:800}
+h1{font-size:23px;font-weight:800;margin:4px 0 4px;line-height:1.2}h2{font-size:19px;font-weight:800;margin:22px 0 10px}
+.mut{color:var(--cz);font-size:15px;margin:0 0 14px}
+.card{background:var(--gr);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
+.hoje{border:2px solid var(--am);background:linear-gradient(160deg,#272006,#1b1f26 60%)}
+.tag{display:table;background:var(--am);color:#111;font-weight:800;font-size:12px;border-radius:99px;padding:3px 10px;margin-bottom:8px}
+.bar{height:12px;border-radius:99px;background:#2a2f38;overflow:hidden;margin:10px 0 6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--am),#ffdd55);border-radius:99px;transition:width .4s}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px 14px;font:inherit;font-weight:800;font-size:17px;text-align:center;cursor:pointer;text-decoration:none}
+.btn-am{background:var(--am);color:#111}.btn-vd{background:var(--vd);color:#06240f}.btn-cz{background:var(--gr);color:var(--tx);border:1px solid var(--bd)}
+.mod{display:flex;gap:14px;align-items:center;cursor:pointer}
+.mod .ic{flex:none;width:54px;height:54px;border-radius:14px;background:#2a2410;display:flex;align-items:center;justify-content:center;font-size:28px}
+.mod b{display:block;font-size:17px;line-height:1.25}.mod small{color:var(--cz);font-size:14px}
+.mod .pc{margin-left:auto;font-weight:800;color:var(--am);font-size:15px}
+.aul{display:flex;gap:12px;align-items:center;padding:13px 14px;border-bottom:1px solid var(--bd);cursor:pointer}
+.aul:last-child{border-bottom:0}
+.aul .n{flex:none;width:34px;height:34px;border-radius:50%;background:#2a2f38;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.aul.ok .n{background:var(--vd);color:#06240f}
+.aul b{font-size:16px;font-weight:600;line-height:1.3}.aul small{display:block;color:var(--cz);font-size:13px}
+.lista{padding:0;overflow:hidden}
+.vid{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--bd);margin-bottom:14px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.breve{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(circle at 50% 40%,#2a2410,#0b0c0f 70%);text-align:center;padding:16px}
+.breve i{font-style:normal;font-size:40px}.breve b{font-size:18px}.breve span{color:var(--cz);font-size:14px}
+ul.r{margin:0;padding-left:20px}ul.r li{margin:0 0 8px}
+.mat{display:flex;flex-wrap:wrap;gap:8px}.mat span{background:#2a2f38;border-radius:99px;padding:5px 12px;font-size:14px}
+.alerta{border-left:4px solid #ef4444;background:#2a1414;border-radius:12px;padding:12px 14px;font-size:15px;margin:0 0 12px}
+.nav2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.feito{color:var(--vd);font-weight:800;text-align:center;margin:4px 0 0}
+.inst{font-size:15px}.dev{background:#2a2410;border:1px dashed var(--am);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:15px;line-height:1.4}.dev b{display:block;color:var(--am);font-size:16px;margin-bottom:2px}.inst ol{margin:6px 0 0;padding-left:20px}
+</style>
+</head><body>
+<header><img src="../img/logo-branco.webp" alt="Elétrica Lucrativa" width="88" height="69"><b>Elétrica Lucrativa<span>Aulas em vídeo</span></b><button class="voltar" id="voltar" hidden>‹ Voltar</button></header>
+<main id="app"></main>
+<nav><button data-v="inicio" class="on"><i>🏠</i>Início</button><button data-v="aulas"><i>🎬</i>Aulas</button><button data-v="ajuda"><i>❓</i>Ajuda</button></nav>
+<script>
+/* ===== CONTEÚDO: para colocar um vídeo, preencha v com o ID do YouTube (o que vem depois de watch?v=) ===== */
+var M=[
+{id:"comece",ic:"👋",t:"Comece por aqui",s:"Como usar o app e tirar o máximo",a:[
+ {t:"Boas-vindas: como funciona o curso",d:"4 min",v:"",r:["Como o curso está organizado: da base até o primeiro serviço pago","Faça uma aula por dia, na ordem — cada uma prepara a próxima","Marque cada aula como concluída para acompanhar o seu progresso","Use o guia em PDF junto: cada aula tem o capítulo correspondente"]}
+]},
+{id:"base",ic:"⚡",t:"A base da elétrica",s:"O que é tensão, corrente e potência",a:[
+ {t:"Tensão, corrente e potência sem complicação",d:"8 min",v:"",r:["Tensão (volts, V) é a 'força' que empurra a energia: em casa é 127 V ou 220 V","Corrente (ampères, A) é a quantidade de energia passando pelo fio","Potência (watts, W) é quanto o aparelho consome: chuveiro, ferro, micro-ondas","A conta que você vai usar sempre: Potência = Tensão × Corrente"]},
+ {t:"Corrente alternada e contínua: onde cada uma aparece",d:"6 min",v:"",r:["A energia da rua que chega na casa é alternada (CA)","Pilha, bateria e carregador entregam contínua (CC)","Por que isso importa na hora de escolher material e aparelho"]},
+ {t:"Contas básicas que todo eletricista usa",d:"10 min",v:"",r:["Descobrir a corrente de um aparelho: Corrente = Potência ÷ Tensão","Exemplo: chuveiro de 5.500 W em 220 V puxa 25 A","Somar os aparelhos de um circuito para não sobrecarregar","Esses números escolhem o cabo e o disjuntor certos"],m:["Calculadora do celular"]},
+ {t:"Fase, neutro e terra: como reconhecer",d:"7 min",v:"",r:["Fase é o fio que leva a energia; neutro fecha o caminho; terra protege","As cores mais usadas: neutro azul-claro e terra verde ou verde-amarelo","Nunca confie só na cor: confirme sempre com o teste de tensão"],m:["Chave teste ou multímetro"]}
+]},
+{id:"seg",ic:"🦺",t:"Segurança em primeiro lugar",s:"Trabalhar sem levar choque",a:[
+ {t:"Os riscos do choque elétrico e como evitar",d:"8 min",v:"",r:["O que o choque faz no corpo e por que 127 V já é perigoso","A regra de ouro: só mexa com o circuito desligado","Mãos e pés secos, nunca trabalhe com o chão molhado"]},
+ {t:"Desligar, testar e travar: o passo a passo seguro",d:"9 min",v:"",r:["Desligue o disjuntor do circuito (ou o geral, na dúvida)","Teste com a chave teste ou multímetro se a energia realmente acabou","Avise a casa e deixe um aviso no quadro para ninguém religar","Só então comece o serviço"],m:["Chave teste","Multímetro","Fita isolante"]},
+ {t:"EPIs: o que você precisa ter",d:"6 min",v:"",r:["Luva isolante, óculos de proteção e calçado fechado sem metal","Ferramentas com cabo isolado","Por que o cliente confia mais em quem trabalha protegido"],m:["Luva isolante","Óculos de proteção","Botina sem biqueira de aço"]},
+ {t:"NR-10 na prática: o que o eletricista precisa saber",d:"8 min",v:"",r:["O que é a NR-10 e para quem ela vale","Os cuidados que ela exige e que você vai aplicar em todo serviço","Quando procurar o curso de NR-10 para trabalhar com empresas"]}
+]},
+{id:"mat",ic:"🧰",t:"Ferramentas e materiais",s:"O que comprar e como escolher",a:[
+ {t:"Kit de ferramentas para começar gastando pouco",d:"9 min",v:"",r:["Alicate universal, alicate de corte, desencapador e chaves de fenda e Phillips","Chave teste e multímetro simples","O que comprar primeiro e o que pode esperar"],m:["Alicate universal","Desencapador","Chaves isoladas","Multímetro"]},
+ {t:"Fios e cabos: qual bitola usar",d:"10 min",v:"",r:["A bitola (mm²) é a grossura do fio: quanto mais corrente, mais grosso","Valores mínimos usados em casa: iluminação 1,5 mm², tomadas 2,5 mm²","Chuveiro e outros aparelhos fortes pedem cabo mais grosso, conforme a potência e a distância","A NBR 5410 é a norma que define essas regras"]},
+ {t:"Emendas bem feitas: como fazer e isolar",d:"8 min",v:"",r:["Emenda mal feita esquenta e pode causar incêndio","Tipos de emenda e conectores de alavanca","Como isolar direito com fita"],m:["Conectores de emenda","Fita isolante"]},
+ {t:"Disjuntor, DR e DPS: para que serve cada um",d:"10 min",v:"",r:["Disjuntor desarma quando o fio está sobrecarregado ou em curto","DR (ou IDR) desliga quando há fuga de corrente — protege contra choque","DPS protege os aparelhos contra surtos e raios","Como escolher o disjuntor pela bitola do fio"]}
+]},
+{id:"pratica",ic:"🔧",t:"Serviços práticos",s:"Os serviços que mais aparecem",a:[
+ {t:"Instalar e trocar tomada",d:"12 min",v:"",r:["Desligar, testar e abrir a caixinha","Ligar fase, neutro e terra no lugar certo","Fixar, religar e testar com o aparelho"],m:["Tomada nova","Chaves","Chave teste","Desencapador"]},
+ {t:"Instalar interruptor simples",d:"10 min",v:"",r:["Como o interruptor corta a fase da lâmpada","Ligação passo a passo","Teste final e acabamento"],m:["Interruptor","Chaves","Chave teste"]},
+ {t:"Interruptor paralelo (liga em dois lugares)",d:"12 min",v:"",r:["Quando usar: escada e corredor","Como ligar os dois interruptores","Erros mais comuns e como achar o defeito"],m:["2 interruptores paralelos","Cabos"]},
+ {t:"Trocar e instalar chuveiro",d:"14 min",v:"",r:["Conferir a potência do chuveiro e a tensão da casa","Conferir se o cabo e o disjuntor aguentam o chuveiro","Ligação, aterramento e primeiro teste com água"],m:["Chuveiro","Conectores próprios para chuveiro","Fita isolante"]},
+ {t:"Instalar luminária e ventilador de teto",d:"14 min",v:"",r:["Fixação segura no teto","Ligação da luminária e do ventilador com controle","Teste e regulagem"],m:["Ventilador ou luminária","Buchas e parafusos","Escada"]},
+ {t:"Aterramento: por que fazer e como fazer",d:"12 min",v:"",r:["Para que serve o fio terra","Como identificar se a casa tem aterramento","Como o aterramento é feito e quando chamar alguém mais experiente"]},
+ {t:"Quadro de distribuição: organizar e montar",d:"16 min",v:"",r:["Para que serve cada parte do quadro","Separar os circuitos: iluminação, tomadas e chuveiro","Identificar cada disjuntor com etiqueta","Quadro monofásico e bifásico: a diferença na prática"],m:["Disjuntores","Barramentos","Etiquetas"]},
+ {t:"Achar defeitos: disjuntor desarmando e tomada sem energia",d:"12 min",v:"",r:["Perguntas para fazer ao cliente antes de abrir","Como usar o multímetro para achar o problema","Os defeitos mais comuns e a solução de cada um"],m:["Multímetro","Chave teste"]}
+]},
+{id:"ganhar",ic:"💰",t:"Ganhando dinheiro",s:"Do primeiro cliente ao bairro inteiro",a:[
+ {t:"Quanto cobrar em cada serviço",d:"10 min",v:"",r:["Como calcular o preço: material, tempo e deslocamento","Faixas de mercado dos serviços mais pedidos","Como não cobrar barato demais nem assustar o cliente"],m:["Planilha de orçamento (bônus)"]},
+ {t:"Como conseguir os primeiros clientes",d:"12 min",v:"",r:["Começar pelos conhecidos e pelos grupos do bairro","Como divulgar no WhatsApp e no Instagram sem gastar","O que fazer para o cliente indicar você"]},
+ {t:"Atendimento e orçamento que fecham serviço",d:"10 min",v:"",r:["Como responder no WhatsApp","Como mandar o orçamento","Garantia do serviço e pós-venda"]}
+]}
+];
+var K="el_aulas_ok";function L(){try{return JSON.parse(localStorage.getItem(K)||"{}")}catch(e){return{}}}function S(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
+var A=[];M.forEach(function(m,mi){m.a.forEach(function(a,ai){a.mi=mi;a.ai=ai;a.k=m.id+"-"+(ai+1);a.n=A.length+1;A.push(a)})});
+var app=document.getElementById("app"),vb=document.getElementById("voltar");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pct(n,t){return t?Math.round(n/t*100):0}
+function prox(){var ok=L();for(var i=0;i<A.length;i++)if(!ok[A[i].k])return A[i];return null}
+function tab(v){document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-v")===v)})}
+function inicio(){tab("inicio");vb.hidden=true;var ok=L(),feitas=A.filter(function(a){return ok[a.k]}).length,p=prox();
+ var h='<div class="dev"><b>🚧 App em desenvolvimento</b>As aulas em vídeo estão sendo gravadas e vão sendo liberadas aos poucos. Tenha paciência e aguarde: toda semana tem novidade por aqui! 🙏</div><h1>Olá! Bora pra aula de hoje? 👷</h1><p class="mut">Uma aula por dia e, em poucas semanas, você já faz os serviços mais pedidos.</p>';
+ h+='<div class="card hoje"><span class="tag">SEU PROGRESSO</span><b style="font-size:18px">'+feitas+' de '+A.length+' aulas concluídas</b><div class="bar"><i style="width:'+pct(feitas,A.length)+'%"></i></div>';
+ if(p)h+='<p class="mut" style="margin:6px 0 12px">Próxima: <b style="color:#fff">'+esc(p.t)+'</b></p><button class="btn btn-am" onclick="go(\'#a/'+p.k+'\')">▶ Continuar de onde parei</button>';
+ else h+='<p style="margin:8px 0 0;font-weight:800;color:var(--vd)">🎉 Você concluiu todas as aulas!</p>';
+ h+='</div><h2>Módulos</h2>'+mods();app.innerHTML=h;scrollTo(0,0)}
+function mods(){var ok=L(),h="";M.forEach(function(m){var f=m.a.filter(function(a){return ok[a.k]}).length;h+='<div class="card mod" onclick="go(\'#m/'+m.id+'\')"><div class="ic">'+m.ic+'</div><div><b>'+esc(m.t)+'</b><small>'+m.a.length+(m.a.length>1?' aulas':' aula')+' · '+esc(m.s)+'</small></div><span class="pc">'+pct(f,m.a.length)+'%</span></div>'});return h}
+function aulas(){tab("aulas");vb.hidden=true;app.innerHTML='<h1>Todas as aulas</h1><p class="mut">Siga na ordem: cada módulo prepara o próximo.</p>'+mods();scrollTo(0,0)}
+function modulo(id){var m=M.filter(function(x){return x.id===id})[0];if(!m)return inicio();tab("aulas");vb.hidden=false;vb.onclick=function(){go("#aulas")};var ok=L();
+ var h='<div style="font-size:34px">'+m.ic+'</div><h1>'+esc(m.t)+'</h1><p class="mut">'+esc(m.s)+'</p><div class="card lista">';
+ m.a.forEach(function(a){h+='<div class="aul'+(ok[a.k]?' ok':'')+'" onclick="go(\'#a/'+a.k+'\')"><span class="n">'+(ok[a.k]?'✓':a.n)+'</span><div><b>'+esc(a.t)+'</b><small>'+a.d+(a.v?' · 🎬 vídeo':' · em produção')+'</small></div></div>'});
+ app.innerHTML=h+'</div>';scrollTo(0,0)}
+function aula(k){var a=A.filter(function(x){return x.k===k})[0];if(!a)return inicio();var m=M[a.mi];tab("aulas");vb.hidden=false;vb.onclick=function(){go("#m/"+m.id)};var ok=L();
+ var h='<span class="tag">'+m.ic+' '+esc(m.t)+' · Aula '+a.n+'</span><h1>'+esc(a.t)+'</h1><p class="mut">⏱ '+a.d+'</p>';
+ h+='<div class="vid">'+(a.v?'<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(a.v)+'?rel=0&modestbranding=1&playsinline=1" title="'+esc(a.t)+'" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>':'<div class="breve"><i>🚧</i><b>Vídeo em produção</b><span>Esta aula está sendo gravada. Tenha paciência e aguarde! Enquanto isso, leia o resumo abaixo e o capítulo do guia.</span></div>')+'</div>';
+ if(m.id==="pratica")h+='<div class="alerta">⚠️ Antes de qualquer serviço: <b>desligue o disjuntor e teste</b> se a energia acabou.</div>';
+ h+='<div class="card"><h2 style="margin-top:0">O que você vai aprender</h2><ul class="r">'+a.r.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul></div>';
+ if(a.m)h+='<div class="card"><h2 style="margin-top:0">O que você vai precisar</h2><div class="mat">'+a.m.map(function(x){return'<span>'+esc(x)+'</span>'}).join("")+'</div></div>';
+ h+=ok[a.k]?'<button class="btn btn-cz" onclick="marca(\''+a.k+'\',0)">Desmarcar aula</button><p class="feito">✅ Aula concluída</p>':'<button class="btn btn-vd" onclick="marca(\''+a.k+'\',1)">✅ Marcar como concluída</button>';
+ var i=a.n-1,pv=A[i-1],nx=A[i+1];h+='<div class="nav2">'+(pv?'<button class="btn btn-cz" onclick="go(\'#a/'+pv.k+'\')">‹ Anterior</button>':'<span></span>')+(nx?'<button class="btn btn-am" onclick="go(\'#a/'+nx.k+'\')">Próxima ›</button>':'<span></span>')+'</div>';
+ app.innerHTML=h;scrollTo(0,0)}
+function marca(k,v){var o=L();if(v)o[k]=Date.now();else delete o[k];S(o);if(v){var a=A.filter(function(x){return x.k===k})[0],nx=A[a.n];if(nx){go("#a/"+nx.k);return}}aula(k)}
+function ajuda(){tab("ajuda");vb.hidden=true;app.innerHTML='<h1>Ajuda</h1><div class="card inst"><h2 style="margin-top:0">📲 Colocar o app na tela do celular</h2><b>Android (Chrome):</b><ol><li>Toque nos 3 pontinhos no canto de cima</li><li>Toque em <b>"Adicionar à tela inicial"</b></li></ol><br><b>iPhone (Safari):</b><ol><li>Toque no botão de compartilhar (quadrado com seta)</li><li>Toque em <b>"Adicionar à Tela de Início"</b></li></ol></div><div class="card inst"><h2 style="margin-top:0">💡 Dicas para aprender mais rápido</h2><ul class="r"><li>Uma aula por dia, na ordem</li><li>Assista, depois leia o resumo</li><li>Pratique em casa com tudo desligado antes de atender cliente</li><li>Na dúvida em algum serviço, não arrisque: peça ajuda a alguém experiente</li></ul></div><div class="card inst"><h2 style="margin-top:0">✉️ Suporte</h2><p style="margin:0">Dúvidas sobre o acesso: <b>mthsservicosdigitais@gmail.com</b></p></div>';scrollTo(0,0)}
+function go(h){if(location.hash===h)rota();else location.hash=h}
+function rota(){var h=location.hash.replace(/^#/,"").split("/");if(h[0]==="m")modulo(h[1]);else if(h[0]==="a")aula(h[1]);else if(h[0]==="aulas")aulas();else if(h[0]==="ajuda")ajuda();else inicio()}
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){go("#"+b.getAttribute("data-v"))}});
+var HK="54add9152ca1f1e1f1140e9b62813641139278f62350a63d6a90124ee00fb961",AK="el_aulas_k";function liberado(){try{return localStorage.getItem(AK)===HK}catch(e){return false}}async function hx(t){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(function(x){return x.toString(16).padStart(2,"0")}).join("")}function tela(){document.querySelector("nav").hidden=true;vb.hidden=true;app.innerHTML='<div class="card hoje" style="margin-top:30px;text-align:center"><div style="font-size:44px">🔒</div><h1>Área exclusiva para alunos</h1><p class="mut">Digite a senha que está na sua área de membros, na aula <b style="color:#fff">“Acesse o App de Aulas em Vídeo”</b>.</p><input id="sen" type="text" autocomplete="off" autocapitalize="characters" placeholder="Digite a senha" style="width:100%;padding:15px;border-radius:14px;border:1px solid #2a2f38;background:#0b0c0f;color:#fff;font:inherit;font-size:18px;text-align:center;text-transform:uppercase;margin:4px 0 12px"><button class="btn btn-am" id="ent">Entrar</button><p id="err" style="color:#f87171;font-weight:600;margin:10px 0 0" hidden>Senha incorreta. Confira na área de membros e tente de novo.</p></div>';var i=document.getElementById("sen");async function ok(){var h=await hx(i.value.trim().toUpperCase().replace(/\s+/g,""));if(h===HK){try{localStorage.setItem(AK,HK)}catch(e){}document.querySelector("nav").hidden=false;addEventListener("hashchange",rota);rota()}else document.getElementById("err").hidden=false}document.getElementById("ent").onclick=ok;i.addEventListener("keydown",function(e){if(e.key==="Enter")ok()})}if(liberado()){addEventListener("hashchange",rota);rota()}else tela();
+if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+</script>
+</body></html>
