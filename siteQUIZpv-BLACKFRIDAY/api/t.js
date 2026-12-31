@@ -1,7 +1,7 @@
 // Recebe os eventos do quiz e da página de vendas e soma no Redis.
 const { configured, pipeline, dayKey, cleanSrc } = require('./_redis');
 
-const VALID = /^(view|start|fin|s_([1-9]|1[0-9]|2[0-5])|r_([1-9]|1[0-9]|2[0-5])_[0-5]|a_([1-9]|1[0-9]|2[0-5])|ans_([1-9]|1[0-9]|2[0-5])_[0-5]|sales_view|sales_direto|buy_click|buy_direto|pop_view|buy_pop|pv_[bscmv]|bp_[bscmv]|buy_norm|pop_pos_ck)$/;
+const VALID = /^(view|start|fin|s_([1-9]|1[0-9]|2[0-5])|r_([1-9]|1[0-9]|2[0-5])_[0-5]|a_([1-9]|1[0-9]|2[0-5])|ans_([1-9]|1[0-9]|2[0-5])_[0-5]|sales_view|sales_direto|buy_click|buy_direto|pop_view|buy_pop|pv_[bscmv]|bp_[bscmv]|buy_norm|pop_pos_ck|up_view|up_buy|up_no|ds_view|ds_buy|ds_no)$/;
 const TTL = 60 * 60 * 24 * 400;
 
 module.exports = async (req, res) => {
