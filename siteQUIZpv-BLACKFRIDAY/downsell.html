@@ -105,4 +105,5 @@ setTimeout(px,1500);
 [].forEach.call(bs,function(a){a.addEventListener("click",function(){px();try{fbq("track","InitiateCheckout",{value:19.9,currency:"BRL",content_name:"Plano dos Primeiros Clientes App"})}catch(e){}})});
 })();
 </script>
+<script>(function(){function T(e){try{var k="ut_"+e;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(x){}var s="direto",f=0,d=/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)?"m":"c";try{s=localStorage.getItem("qz_src")||"direto";f=Date.now()-(+localStorage.getItem("qz_fb")||0)<6048e5?1:0}catch(x){}var b=JSON.stringify({e:e,s:s,d:d,f:f});try{if(!(navigator.sendBeacon&&navigator.sendBeacon("/api/t",new Blob([b],{type:"application/json"}))))fetch("/api/t",{method:"POST",headers:{"Content-Type":"application/json"},body:b,keepalive:true})}catch(x){}}T("ds_view");[].forEach.call(document.querySelectorAll("a.ck"),function(a){a.addEventListener("click",function(){T("ds_buy")})});var n=document.getElementById("nao");if(n)n.addEventListener("click",function(){T("ds_no")})})();</script>
 </body></html>
