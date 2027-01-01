@@ -527,7 +527,7 @@ document.getElementById("sx-b").addEventListener("click",function(){snd("buy_cli
 document.addEventListener("mouseout",function(e){if(!e.relatedTarget&&e.clientY<=0)abrir(false,"m")});
 /* clique no botão do vídeo (VTurb abre o checkout em outra aba) */
 function ehCk(e){var p=e.composedPath?e.composedPath():[e.target];for(var k=0;k<p.length;k++){var n=p[k];if(!n||!n.tagName)continue;if(/ANCHOR-BUTTON/.test(n.tagName)||(n.href&&/payt\.com\.br/.test(String(n.href))&&n.id!=="sx-b"))return true}return false}
-function pix(v){try{fbq("track","InitiateCheckout",{value:v,currency:"BRL"})}catch(x){}}
+function pix(v){/* IC removido: a Payt já dispara o InitiateCheckout ao abrir o checkout */}
 function vid(){var v="";try{v=localStorage.getItem("vturb-ab-6b077872740ed70a317c2f7a")||""}catch(e){}return 67}
 /* IC do botão do vídeo: conta uma vez por visita (painel + pixel) */
 function marcaCk(){if(ckT){clearTimeout(ckT);ckT=null}if(foiCk)return;foiCk=true;snd("buy_click");snd("buy_norm");pix(vid())}
